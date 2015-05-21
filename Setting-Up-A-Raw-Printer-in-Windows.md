@@ -47,7 +47,7 @@ The ``sample.html``provided with jZebra is intended to run from the local file s
 
 1. If prompted to replace the current drive, click **"Replace the Current Driver."**
 
-1. Name the printer, for example, "zebra", Next.
+1. **Name** the printer (ie. "zebra") **> Next**.
 
 1. Uncheck **"Set as Default Printer"**
    _Recommended as to not override default printer settings._
