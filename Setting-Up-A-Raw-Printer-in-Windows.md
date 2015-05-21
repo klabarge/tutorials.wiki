@@ -5,9 +5,9 @@ This tutorial is for raw printers _only_. If unsure please see [What is Raw Prin
 ###Background
 These steps will allow a USB, Network, Serial or Parallel attached printer to receive raw commands through Internet Explorer browser on Windows 7. This will also work for any 32-bit or 64-bit browser with a matching Java Runtime. Java is available in 32-bit and 64-bit versions. Make sure to use the correct Java version for your browser.
 
-The ``sample.html``provided with jZebra is intended to run from the local file system, however Safari and Firefox will not run the applet unless it is hosted from a web server.  If you are using one of these browsers, [XAMPP](https://www.apachefriends.org/index.html) is recommended, which will run a portable web server on your Windows Desktop. Installing and configuring XAMPP is outside the scope of this tutorial.  (IIS and IIS Express will also work.  Some versions of IIS need a [workaround](https://cloud.githubusercontent.com/assets/12505463/7741155/c1bf26e2-ff49-11e4-87cb-a21498b19d65.png) for JNLP to be detected.)
+The ``sample.html``provided with qz-print is intended to run from the local file system, however Safari and Firefox will not run the applet unless it is hosted from a web server.  If you are using one of these browsers, [XAMPP](https://www.apachefriends.org/index.html) is recommended, which will run a portable web server on your Windows Desktop. Installing and configuring XAMPP is outside the scope of this tutorial.  (IIS and IIS Express will also work.  Some versions of IIS need a [workaround](https://cloud.githubusercontent.com/assets/12505463/7741155/c1bf26e2-ff49-11e4-87cb-a21498b19d65.png) for JNLP to be detected.)
 
-**Note:** _This tutorial also applies to Windows XP, Vista, and Windows 8, but some steps will differ slightly._
+**Note:** This tutorial also applies to Windows XP, Vista, and Windows 8, but some steps will differ slightly.
 
 ***
 
@@ -20,7 +20,7 @@ The ``sample.html``provided with jZebra is intended to run from the local file s
     _This is highly recommended for web developers._
 
 1. Open **Control Panel > View Devices and Printers > Add Printer.**  
-    **Note:** _On Windows 8 use "Advanced Printer Setup"_
+ >    **Note:** _On Windows 8 use "Advanced Printer Setup"_
 
     ![image](https://cloud.githubusercontent.com/assets/12505463/7741529/bdc20d3a-ff4d-11e4-9a2e-15acd60f02d9.png)
 
@@ -37,9 +37,13 @@ The ``sample.html``provided with jZebra is intended to run from the local file s
   ###For USB Printer:
   1. Click **Use Existing Port.** Find the matching USB00x port that was installed with the device driver.
 
-    **Note:** _For USB to operate properly, the device driver should already be installed.  This is [automatic in  Windows 7 when connected to the internet](https://cloud.githubusercontent.com/assets/12505463/7741647/d2dd09d4-ff4f-11e4-8c7c-0851d69edbeb.png) . Windows XP may need a device driver installed manually. Download from manufacturer if needed._
-
-    _If unsure of the port, cancel the Wizard, Right Click the **USB Printer, Printer Properties, Port**. (Reminder: In Windows 7, it's called "Printer Properties, not "Properties")._
+    > **Note:** For USB to operate properly, the device driver should already be installed.  
+     This is [automatic   in  Windows 7 when connected to the internet]  (https://cloud.githubusercontent.com/assets/12505463/7741647/d2dd09d4-ff4f-11e4-8c7c-0851d69edbeb.png) . 
+    > Windows  XP may need a device driver installed manually. Download from manufacturer if needed.
+    >
+    >
+    > If unsure of the port, cancel the Wizard, Right Click the **USB Printer > Printer Properties > Port**. >
+    > (Reminder: In Windows 7, it's called "Printer Properties, not "Properties").
 
 1. For printer driver, select **Generic > Generic/Text Only > Next.**
 
