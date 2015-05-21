@@ -7,7 +7,7 @@ These steps will allow a USB, Network, Serial or Parallel attached printer to re
 
 The ``sample.html``provided with qz-print is intended to run from the local file system, however Safari and Firefox will not run the applet unless it is hosted from a web server.  If you are using one of these browsers, [XAMPP](https://www.apachefriends.org/index.html) is recommended, which will run a portable web server on your Windows Desktop. Installing and configuring XAMPP is outside the scope of this tutorial.  (IIS and IIS Express will also work.  Some versions of IIS need a [workaround](https://cloud.githubusercontent.com/assets/12505463/7741155/c1bf26e2-ff49-11e4-87cb-a21498b19d65.png) for JNLP to be detected.)
 
-**Note:** This tutorial also applies to Windows XP, Vista, and Windows 8, but some steps will differ slightly.
+> **Note:** This tutorial also applies to Windows XP, Vista, and Windows 8, but some steps will differ slightly.
 
 ***
 
