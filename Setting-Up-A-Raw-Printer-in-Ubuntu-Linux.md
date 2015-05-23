@@ -32,6 +32,38 @@ If you experience issues getting the applet to load, running a [small LAMP serve
     ![image](https://cloud.githubusercontent.com/assets/12505463/7784990/d323b306-0149-11e5-99bf-67fbe120a276.png)
 
 1. Click **+Add**
+1. Set up the printer/port settings:
+
+   ###For USB Printer:
+   **Devices:** Enter URI
+
+   **Enter Device URI:** usb://Zebra/LP2844 (example)
+
+     *Get this port by issuing the command* ``lpinfo -v |grep usb:``
+
+     > **Note:** You don't need the "? location=1a200000" information.
+
+   ###For Network Printer:
+   **Devices:** AppSocket/HP JetDirect
+
+   **Host:** 192.168.254.254 (example)
+
+   **Port:** 9100
+
+   The Host IP address may be configured to use a different address, which is outside of the scope of this tutorial.  If AppSocket is not listed, close and relaunch the Wizard and it should appear.
+
+###For Serial Printer
+**Devices:** Enter URI
+
+**Enter Device URI:** serial:/dev/ttyS0 (or serial:/dev/ttyUSB0, etc)
+
+*For USB serial, issue the command* ``dmesg |grep tty``
+
+**Insufficient permissions fix:** This command grants the logged in user write permission to all serial ports:
+
+``sudo usermod -a -G dialout $USER;``
+
+>**Note:** 12.04 users may also need to remove [ModeManager] (https://bugs.launchpad.net/ubuntu/+source/linux/+bug/662881) due to a specific bug, ttylUSB devices don't seem writable by CUPS, so try ``printToFile('/dev/ttyUSB0');`` instead.
 
 
-
+   
