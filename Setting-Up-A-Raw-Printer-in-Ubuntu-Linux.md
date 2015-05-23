@@ -52,18 +52,18 @@ If you experience issues getting the applet to load, running a [small LAMP serve
 
    The Host IP address may be configured to use a different address, which is outside of the scope of this tutorial.  If AppSocket is not listed, close and relaunch the Wizard and it should appear.
 
-###For Serial Printer
-**Devices:** Enter URI
+   ###For Serial Printer
+   **Devices:** Enter URI
 
-**Enter Device URI:** serial:/dev/ttyS0 (or serial:/dev/ttyUSB0, etc)
+   **Enter Device URI:** serial:/dev/ttyS0 (or serial:/dev/ttyUSB0, etc)
 
-*For USB serial, issue the command* ``dmesg |grep tty``
+   *For USB serial, issue the command* ``dmesg |grep tty``
 
-**Insufficient permissions fix:** This command grants the logged in user write permission to all serial ports:
+   **Insufficient permissions fix:** This command grants the logged in user write permission to all serial ports:
 
-``sudo usermod -a -G dialout $USER;``
+   ``sudo usermod -a -G dialout $USER;``
 
->**Note:** 12.04 users may also need to remove [ModeManager] (https://bugs.launchpad.net/ubuntu/+source/linux/+bug/662881) due to a specific bug, ttylUSB devices don't seem writable by CUPS, so try ``printToFile('/dev/ttyUSB0');`` instead.
+   >**Note:** 12.04 users may also need to remove [ModeManager] (https://bugs.launchpad.net/ubuntu/+source/linux/+bug/662881) due to a specific bug, ttylUSB devices don't seem writable by CUPS, so try ``printToFile('/dev/ttyUSB0');`` instead.
 
 
    
