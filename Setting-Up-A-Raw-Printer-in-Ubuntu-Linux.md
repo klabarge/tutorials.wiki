@@ -83,4 +83,4 @@ You may now print to your printer.
 
    > **Note:** If you receive a message "Printer 'zebra' not found", completely close and restart your web browser so that Java can see the newly added printer.
 
-Continue to [TutorialWebApplet](qzindustries.com/TutorialWebApplet) for printing a test page from Firefox.
+Continue to [TutorialWebApplet](http://www.qzindustries.com/TutorialWebApplet) for printing a test page from Firefox.
