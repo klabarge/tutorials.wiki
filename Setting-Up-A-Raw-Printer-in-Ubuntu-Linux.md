@@ -65,5 +65,22 @@ If you experience issues getting the applet to load, running a [small LAMP serve
 
    >**Note:** 12.04 users may also need to remove [ModeManager] (https://bugs.launchpad.net/ubuntu/+source/linux/+bug/662881) due to a specific bug, ttylUSB devices don't seem writable by CUPS, so try ``printToFile('/dev/ttyUSB0');`` instead.
 
+1. Click **Forward**
+1. **Driver:** Select printer from Database > Generic > **Forward**
+1. **Models:** Raw Queue
 
-   
+   **Drivers:** Generic Raw Queue > **Forward**
+
+    ![image](https://cloud.githubusercontent.com/assets/12505463/7791063/32841444-0267-11e5-9bd6-edb0bf938ab7.png)
+
+1. **Printer Name:** (ie: zebra)
+
+   **Description:** Raw Zebra Printer
+
+   **Location:** Ubuntu PC
+
+You may now print to your printer.
+
+   > **Note:** If you receive a message "Printer 'zebra' not found", completely close and restart your web browser so that Java can see the newly added printer.
+
+Continue to [TutorialWebApplet](qzindustries.com/TutorialWebApplet) for printing a test page from Firefox.
