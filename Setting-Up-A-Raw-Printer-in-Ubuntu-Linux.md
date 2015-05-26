@@ -4,7 +4,7 @@
 
 These steps will allow a USB or Network attached printer to receive raw commands through the Firefox web browser on Ubuntu Linux.
 
-The sample.html provided with jZebra is intended to run from the local file system, however newer Firefox versions may not run the applet unless it is hosted from a web server.  
+The sample.html provided with qz print is intended to run from the local file system, however newer Firefox versions may not run the applet unless it is hosted from a web server.  
 If you experience issues getting the applet to load, running a [small LAMP server](https://help.ubuntu.com/community/ApacheMySQLPHP) is recommended. This will run a portable web server on your Ubuntu Desktop.  Installing and configuring LAMP is outside the scope of this tutorial.
 
 ****
