@@ -14,14 +14,18 @@ This tutorial assumes you have already successfully completed the following task
    * [Premium Version](http://www.qzindustries.com/BuyNow)
    * ***Insert link to a tutorial explaining how to set up qz print on the desktop? (with or without importing certificate?)***
 
-2. **Your printer is connected as a raw print queue on your workstation with the name "zebra" (this can be changed later).  Click on the appropriate link below for instructions.**
+1. **Your printer is connected as a raw print queue on your workstation with the name "zebra" (this can be changed later).  Click on the appropriate link below for instructions.**
 
    * [Setting Up a Raw Printer in Windows](https://github.com/klabarge/qz-tutorials/wiki/Setting-Up-A-Raw-Printer-in-Windows)
    * [Setting Up a Raw Printer in OSX](https://github.com/klabarge/qz-tutorials/wiki/Setting-Up-A-Raw-Printer-in-OSX)
    * [Setting Up a Raw Printer in Ubuntu Linux](https://github.com/klabarge/qz-tutorials/wiki/Setting-Up-A-Raw-Printer-in-Ubuntu-Linux)
 
 
-When these two steps have been completed, please move on to the next part of this tutorial.
+When these two steps have been completed, please move on to the next part of this tutorial ([The Code](#the-code)) or use the Index below to navigate to a specific function.
+
+##Index
+  * [Finding a Printer](#finding-the-printer)
+  * [Sending Raw Commands (Java / php)](#sending-raw-commands-to-the-printer-in-javascript-and-php-raw-printing)
 
 ***
 
