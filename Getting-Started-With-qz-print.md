@@ -68,7 +68,7 @@ qz-print's parameters are set through JavaScript commands.
   * Load page in web browser and click **"Find Printer"**
   * View Java console for output. Look for "INFO: Printer found..."
 
-    In the Image below, I searched for "XPS" and the script successfully detected the printer.
+    In the image below, "XPS" was searched and successfully detected by the script.
 
      ![image](https://cloud.githubusercontent.com/assets/12505463/7828598/803863a0-0403-11e5-8c79-fce9284beb70.png)
 
