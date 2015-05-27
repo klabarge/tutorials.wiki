@@ -1,4 +1,4 @@
-#TutorialWebApplet
+#Getting Started
 
 This is a tutorial for web developers to add a web applet to your page capable of sending raw commands to your printer.  This is common for Barcodes, Thermal Printing, Point-Of-Sales (POS), and other commercial/industry purposes.
 
