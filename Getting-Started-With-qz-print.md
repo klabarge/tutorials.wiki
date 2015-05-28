@@ -12,7 +12,12 @@ This tutorial assumes you have already successfully completed the following task
 
    * [Free Version](http://www.qzindustries.com/download)
    * [Premium Version](http://www.qzindustries.com/BuyNow)
-   * ***Insert link to a tutorial explaining how to set up qz print on the desktop? (with or without importing certificate?)***
+
+  If you are having trouble getting qz-print to load properly, follow the tutorial below:
+
+   > **Note:** If you have QZ Tray installed, you _do NOT_ need to follow these instructions.  QZ Tray "just works."
+
+   * [How to Import Certificates into Java](https://github.com/klabarge/hello-world/wiki/Importing-Certificates-into-Java)
 
 1. **Your printer is connected as a raw print queue on your workstation with the name "zebra" (this can be changed later).  Click on the appropriate link below for instructions.**
 
@@ -26,6 +31,7 @@ When these two steps have been completed, please move on to the next part of thi
 ##Index
   * [Finding a Printer](#finding-the-printer)
   * [Sending Raw Commands (Java / php)](#sending-raw-commands-to-the-printer-in-javascript-and-php-raw-printing)
+  * [Base64 Printing](#base64-printing)
 
 ***
 
@@ -44,14 +50,30 @@ qz-print's parameters are set through JavaScript commands.
 
     ``` 
       <script>
-      function findPrinter() {
-         // Searches for locally installed printer with "zebra" in the name
-         qz.findPrinter("zebra");
-
-         // *Note, to get the default printer, call:
-         // qz.findPrinter(); // or
-         // qz.findPrinter(null);
-      }
+	function findPrinter(name) {
+		// Get printer name from input box
+		var p = document.getElementById('printer');
+		if (name) {
+			p.value = name;
+		}
+		
+		if (isLoaded()) {
+			// Searches for locally installed printer with specified name
+			qz.findPrinter(p.value);
+			
+			// Automatically gets called when "qz.findPrinter()" is finished.
+			window['qzDoneFinding'] = function() {
+				var p = document.getElementById('printer');
+				var printer = qz.getPrinter();
+				
+				// Alert the printer name to user
+				alert(printer !== null ? 'Printer found: "' + printer + 
+					'" after searching for "' + p.value + '"' : 'Printer "' + 
+					p.value + '" not found.');
+				
+				// Remove reference to this function
+				window['qzDoneFinding'] = null;
+			};
       </script>
     ```
     * See also `sample.html` section `findPrinter()`
@@ -72,7 +94,7 @@ qz-print's parameters are set through JavaScript commands.
 
      ![image](https://cloud.githubusercontent.com/assets/12505463/7828598/803863a0-0403-11e5-8c79-fce9284beb70.png)
 
- Java Console Output:
+ **Java Console Output:**
 
     ```
      CacheEntry[file:/C:/Users/Kyle/Desktop/qz/qz-print/dist/qz-print_jnlp.jnlp]: updateAvailable=false,lastModified=Thu Aug 07 14:17:14 EDT 2014,length=1938
@@ -127,3 +149,37 @@ INFO: Successfully called JavaScript function
    1. Test `print.html`
       * Load page in web browser and click **"Find Printer"** button.
       * Click **"Print"** button.
+
+1. **php Printing**
+
+  1. If you would rather use php, replace print() function with this code:
+  
+   ```
+            function print() {
+         // Uses the php `"echo"` function in conjunction with qz-print `"append"` function
+         // This assumes you have already assigned a value to `"$commands"` with php
+         qz.append(<?php echo $commands; ?>);
+
+         // Send characters/raw commands to printer
+         qz.print();
+      }
+   ```
+
+***
+
+###Base64 printing
+
+With this function, you can send base64 encoded characters/raw commands to qz using "append64".  This will automatically convert provided base64 encoded text into text/ascii/bytes, etc.
+
+   ```
+       function print() {
+       qz.append64("SEVMTE8hICBZT1UgQVJFIFJFQURJTkcgQSBERUNPREVE");
+       qz.append64("IEJBU0U2NCBNRVNTQUdFIFNFTlQgRlJPTSBKWkVCUkEu");
+
+       // Send characters/raw commands to printer
+       qz.print();
+      }
+   ```
+
+***
+
