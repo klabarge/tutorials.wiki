@@ -293,31 +293,6 @@ If special ascii, chr, hex or escape characters need to be printed, use the char
 
 ***
 
-###Advanced Print Spooling 
-
-Since version 1.0.6, qz-print has the ability to control spooling to the printer. This feature allows to print in batches of 5, 10, etc. This has advantages due to buffer limitation on certain printer models where submitting 100+ labels randomly stop in the middle of printing. In addition, some programmers have had success with using it for easier reprints.
-
-```
- function print() {
-
-    // Mark the end of a label, in this case  P1 plus a newline character
-    // qz-printknows to look for this and treat this as the end of a "page"
-    // for better control of larger spooled jobs (i.e. 50+ labels)
-    qz.setEndOfDocument("P1\n");
-           
-    // The amount of labels to spool to the printer at a time. When
-    // qz-print counts this many `EndOfDocument`'s, a new print job will 
-    // automatically be spooled to the printer and counting will start
-    // over.
-    qz.setDocumentsPerSpool("10");      
-
-    // Send characters/raw commands to printer
-    qz.print();
-  }
-```
-
-***
-
 ###File Printing
 
 This feature allows a raw file to be spooled directly to the printer.
