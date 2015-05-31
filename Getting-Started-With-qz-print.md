@@ -26,7 +26,7 @@ This tutorial assumes you have already successfully completed the following task
    * [Setting Up a Raw Printer in Ubuntu Linux](https://github.com/klabarge/qz-tutorials/wiki/Setting-Up-A-Raw-Printer-in-Ubuntu-Linux)
 
 
-When these two steps have been completed, please move on to the next part of this tutorial ([The Code](#the-code)) or use the Index below to navigate to a specific function.
+When these two steps have been completed, please move on to the next part of this tutorial.
 
 ***
 
@@ -144,6 +144,8 @@ Depending on what type of printer you have, various functions can be used.
  * HTML Printing
  * PDF Printing
  * Printing Images
+
+***
 
 ###Serial Communication
 Since version 1.6.0, You can send and receive data using the jSSC plugin (requires /dist/lib/jssc_qz.jar).
