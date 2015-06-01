@@ -19,6 +19,8 @@
 qz-tray uses websockets to communicate to the browser without the use of NPAPI.  In order for qz-print to work, NPAPI **must** be enabled in the web browser to work.  This is a concern because Google (Chrome) has disabled NPAPI in a recent update.  NPAPI can be re-enabled, but this ability will be blocked later this year (sometime around September).
 
 ###Which operating systems are supported by qz-tray?
+ * **Windows* XP or higher.  Tested with XP, 7, 8.
+ * **Mac* OSX 10.7 or higher.  Tested with Lion, Yosemite.
 Windows (XP, 7, and 8), Mac, and Linux (Ubuntu) are all supported. Windows XP requires a manual installation step that is explained at install time.
 
 ###How much does qz-tray cost?
