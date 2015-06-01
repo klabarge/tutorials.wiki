@@ -45,32 +45,22 @@ qz-print's parameters are set through JavaScript commands.
 
 1. Insert (or modify) the JavaScript code to search for a printer named "zebra".  The printer name can be anything you wish (ie. "Epson", "Citizen", "Generic", "BOCA", etc.).
 
-    ``` 
+    ```javascript 
       <script>
 	function findPrinter(name) {
-		// Get printer name from input box
-		var p = document.getElementById('printer');
-		if (name) {
-			p.value = name;
-		}
-		
-		if (isLoaded()) {
 			// Searches for locally installed printer with specified name
 			qz.findPrinter(p.value);
+      }
+
+                // Automatically gets called when "qz.findPrinter()" is finished.
+		function qzDoneFinding() {
+			var printer = qz.getPrinter();
 			
-			// Automatically gets called when "qz.findPrinter()" is finished.
-			window['qzDoneFinding'] = function() {
-				var p = document.getElementById('printer');
-				var printer = qz.getPrinter();
-				
-				// Alert the printer name to user
-				alert(printer !== null ? 'Printer found: "' + printer + 
-					'" after searching for "' + p.value + '"' : 'Printer "' + 
-					p.value + '" not found.');
-				
-				// Remove reference to this function
-				window['qzDoneFinding'] = null;
-			};
+			// Alert the printer name to user
+			alert(printer !== null ? 'Printer found: "' + printer + 
+				'" after searching for "' + p.value + '"' : 'Printer "' + 
+				p.value + '" not found.');
+		}
       </script>
     ```
     * See also `sample.html` section `findPrinter()`
