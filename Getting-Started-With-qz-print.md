@@ -46,7 +46,6 @@ qz-print's parameters are set through JavaScript commands.
 1. Insert (or modify) the JavaScript code to search for a printer named "zebra".  The printer name can be anything you wish (ie. "Epson", "Citizen", "Generic", "BOCA", etc.).
 
     ```javascript 
-      <script>
 	function findPrinter(name) {
 			// Searches for locally installed printer with specified name
 			qz.findPrinter(p.value);
@@ -61,7 +60,6 @@ qz-print's parameters are set through JavaScript commands.
 				'" after searching for "' + p.value + '"' : 'Printer "' + 
 				p.value + '" not found.');
 		}
-      </script>
     ```
     * See also `sample.html` section `findPrinter()`
 
@@ -140,7 +138,7 @@ Depending on what type of printer you have, various functions can be used.
 ###Serial Communication
 Since version 1.6.0, You can send and receive data using the jSSC plugin (requires /dist/lib/jssc_qz.jar).
 
-```
+```js
    // List serial ports
    qz.findPorts();
 
