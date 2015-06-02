@@ -4,7 +4,7 @@ This tutorial will demonstrate how to import the certificate that is given with 
 
 * [Step 1 - Extracting the Zip File](#extracting-the-zip-file)
 * [Step 2 - Importing the Certificate](#importing-the-certificate)
-* [Step 3 - Loading the Applet]
+* [Step 3 - Loading the Applet](#loading-the-applet)
 
 ***
 #How to Import Certificates into Java
