@@ -17,7 +17,7 @@ This tutorial assumes you have already successfully completed the following task
 
    > **Note:** If you have QZ Tray installed, you _do NOT_ need to follow these instructions.  QZ Tray "just works."
 
-   * [How to Import Certificates into Java](https://github.com/klabarge/hello-world/wiki/Importing-Certificates-into-Java)
+   * [How to - sample.html](https://github.com/klabarge/qz-tutorials/wiki/How-to---sample.html)
 
 1. **Your printer is connected as a raw print queue on your workstation with the name "zebra" (this can be changed later).  Click on the appropriate link below for instructions.**
 
@@ -136,49 +136,5 @@ Depending on what type of printer you have, various functions can be used.
 ***
 
 ###Serial Communication
-Since version 1.6.0, You can send and receive data using the jSSC plugin (requires /dist/lib/jssc_qz.jar).
 
-```js
-   // List serial ports
-   qz.findPorts();
-
-   function jzebraDoneFindingPorts() {
-      var ports = qz.getPorts().split(",");
-      for (p in ports) {
-         alert(ports[p]);
-      }
-   }
-
- 
-   // Open a serial port
-   qz.openPort("COM1"); //Can be dev/ttyS0, /dev/ttyUSB0, depending on platform
-      
-   function jzebraDoneOpeningPort(portName) {
-      alert("Port [" + portName +  "] is open!");
-   }
-
-
-   // Send serial data
-   // Beggining and ending patterns that signify port has responded
-   // chr(2) and chr(13) surround data on a Mettler Toledo Scale
-   qz.setSerialBegin(chr(2));
-   qz.setSerialEnd(chr(13));
-   // Baud rate, data bits, stop bits, parity, flow control
-   // "9600", "7", "1", "even", "none" = Default for Mettler Toledo Scale
-   qz.setSerialProperties("9600", "7", "1", "even", "none");
-   // Send raw commands to the specified port.
-   // W = weight on Mettler Toledo Scale
-   qz.send(document.getElementById("port_name").value, "\nW\n");
-      
-      
-   // Retrieve serial response (automatically called)
-   function jzebraSerialReturned(portName, data) {
-      alert("Port [" + portName + "] returned data:\n\t" + data);
-   }
-      
-       
-   // Close a serial port
-   qz.closePort("COM1"); //Can be dev/ttyS0, /dev/ttyUSB0, depending on platform
-      
-   function jzebraDoneClosingPort(portName) {
-      alert("Port [" + portName +  "] is open!");
+1. If you would like to send and receive commands through a serial connection, please read the [Serial Communication](https://github.com/klabarge/qz-tutorials/wiki/Serial-Communication) tutorial.
