@@ -9,7 +9,9 @@ Nearly every modern printer on the market accepts PostScript. PDF writers such a
 Although PostScript is a very universal standard, there are limitations to PostScript for industry printing:
 
 1. PostScript **does not** support cutting receipts.
-  * **Note:**  The vendor DOES often offer auto-cutting as a configurable setting in the driver options.
+
+  > **Note:**  The vendor DOES often offer auto-cutting as a configurable setting in the driver options.
+
 1. PostScript **cannot** magnetically encode a card.
 1. PostScript **cannot** eject a cash drawer.
 1. PostScript can have setbacks when printing hundreds of labels (such as alignment on thermal tape).
