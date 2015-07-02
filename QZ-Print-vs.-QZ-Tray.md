@@ -49,5 +49,3 @@ The certificate can be provided through an $.ajax function, or can be pasted dir
            success: callback // Data returned from ajax call should be the signature
   });
   ```
-
-2. These are the two new functions provided with QZ Tray.  For an in-depth tutorial explaining how to use these functions, visit [Signing Messages](signing-messages) 
