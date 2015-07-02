@@ -1,18 +1,21 @@
-#What are the differences between QZ Print and QZ Tray?
+#QZ Print vs. QZ Tray
 
-##QZ Tray
+When you install QZ Tray, one of the first things you will notice is that QZ Tray is a desktop application.  The main benefit to running as a desktop application is that QZ Tray does not rely on the NPAPI plugin to work. Google Chrome is disabling NPAPI in September of 2016, which will render QZ Print unusable with Chrome.  The fact that QZ Tray is a desktop application is one major difference between QZ Print and QZ Tray.
 
- * Runs as a desktop application
- * Providing a certificate
- * Signing Messages
+##The Code Difference
 
-### Providing the Certificate
+Code-wise, there are two new functions that have been added to QZ Tray to provide silent printing.  These two new functions are `getCertificate` and `signRequest`. 
 
-A certificate is provided by a new function `getCertificate`.
+ * `getCertificate` is used to grab your intermediate certificate (public certificate) to display a trusted message on load of the page.
 
+ * `signRequest` is used to grab your private key from a webserver to sign send information.  When properly signed, print warnings can be suppressed.
+
+Below you will find the two new functions as they appear in the `sample.html` that is provided with the QZ Tray software. If you would like information on how to use our Premium Support (portal) to generate the intermediate certificate and public/private keys, please visit [Generate Certificate](generate-certificate).  If you would like a detailed guide on how to use the two new functions, along with a server-side signing method, please visit [Signing Messages](signing-messages).
+
+###Providing the Certificate
 The certificate can be provided through an $.ajax function, or can be pasted directly into the page (this is a public certificate). The certificate is only for the initial load.  
 
-1. AJAX method
+1. `getCertificate` AJAX method
 
    ```js
    function getCertificate(callback) {
@@ -24,7 +27,7 @@ The certificate can be provided through an $.ajax function, or can be pasted dir
    });
    ```
 
-2. Non-AJAX method
+2. `getCertificate` Non-AJAX method
 
  Below is just a small sample of a what the public and intermediate key would look like.
    ```js
