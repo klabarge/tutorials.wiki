@@ -1,10 +1,10 @@
 #What is the minimal code needed for QZ Tray?
 
-QZ Tray / QZ Print ships with a [`sample.html`](https://github.com/qzind/qz-print/blob/1.9/sample.html) page that illustrates some examples of what the software can do.  While this page may be great for testing out the software, it can sometimes be difficult to tell what exactly is needed to get QZ Tray up and running in your environment.
+QZ Tray ships with a [`sample.html`](https://github.com/qzind/qz-print/blob/1.9/sample.html) page that provides some examples of what the software can do.  While this page may be great for testing out the software, it can sometimes be difficult to tell what exactly is needed to get QZ Tray up and running in your environment.
 
-The [`sample.html`](https://github.com/qzind/qz-print/blob/1.9/sample.html) page is a beefy 1164 lines of code.  In this tutorial, we will shrink the code down to under 300 lines, creating a minimalist, or bare-bone webpage.
+The [`sample.html`](https://github.com/qzind/qz-print/blob/1.9/sample.html) page is a beefy 1164 lines of code.  In this tutorial, we will shrink the code down to under 100 lines.  This will illustrate the code that is essential to properly load QZ Tray in the browser.
 
-##Code
+##The Code
 
 1. In the `demo` folder of QZ Tray (`QZ Tray\demo\js`) there are several JavaScript files.  Two of these are essential for QZ Tray.
   * `jquery-1.10.2.js` is needed for the jQuery library
@@ -22,18 +22,18 @@ The [`sample.html`](https://github.com/qzind/qz-print/blob/1.9/sample.html) page
 
 1. This next portion of the code is responsible for deploying QZ Tray, getting the trusted certificate, and signing print requests with a private key.  Go to our [Signing Messages](https://qz.io/wiki/signing-messages) tutorial for an in-depth explanation of these functions.
 
+  In the `sample.html` page, we past the Intermediate Certificate (Public Certificate) directly into this function instead of using the AJAX method.  Look [here](https://github.com/qzind/qz-print/blob/1.9/sample.html#L50) to view the non-AJAX method.
+
    ```js
       deployQZ();
 
       function getCertificate(callback) {
-          /*
           $.ajax({
               method: 'GET',
               url: 'assets/auth/public-key.txt',
               async: false,
               success: callback // Data returned from ajax call should be the site certificate
           });
-          */
 
       function signRequest(toSign, callback) {
           /*
@@ -108,4 +108,39 @@ The [`sample.html`](https://github.com/qzind/qz-print/blob/1.9/sample.html) page
       }
    ```
 
-1. That's it!  The rest of the code in the `sample.html` is not needed for QZ Tray, a prototype function for printing, or HTML5 code.
+1. That's it!  The rest of the code in the `sample.html` is either not needed for QZ Tray, a prototype function for printing, or HTML5.
+
+  If you want to test to see if QZ Tray is properly working, add this function (along with the above code) to a webpage.  This should properly list all of your printers.
+
+   ```js
+   /***************************************************************************
+   * Prototype function for listing all printers attached to the system
+   * Usage:
+   *    qz.findPrinter('\\{dummy_text\\}');
+   *    window['qzDoneFinding'] = function() { alert(qz.getPrinters()); };
+   ***************************************************************************/
+  function findPrinters() {
+      if (isLoaded()) {
+          // Searches for a locally installed printer with a bogus name
+          qz.findPrinter('\\{bogus_printer\\}');
+
+          // Automatically gets called when "qz.findPrinter()" is finished.
+          window['qzDoneFinding'] = function() {
+              // Get the CSV listing of attached printers
+              var printers = qz.getPrinters().replace(/,/g, '\n');
+              alert(printers);
+
+              // Remove reference to this function
+              window['qzDoneFinding'] = null;
+          };
+      }
+  }
+
+  </script>
+  </head>
+          <input type="button" onClick="findPrinters()" value="List All Printers"><br />
+  </body>
+
+  </html>
+   ```
+  
