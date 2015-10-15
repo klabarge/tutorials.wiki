@@ -4,6 +4,8 @@ QZ Tray ships with a [`sample.html`](https://github.com/qzind/qz-print/blob/1.9/
 
 The [`sample.html`](https://github.com/qzind/qz-print/blob/1.9/sample.html) page is a beefy 1164 lines of code.  In this tutorial, we will shrink the code down to under 100 lines.  This will illustrate the code that is essential to properly load QZ Tray in the browser.
 
+ > **Note:** If you are using QZ Print (applet version), please look at [Quick Start QZ Print](quick-start-qz-print) instead.
+
 ##The Code
 
 1. In the `demo` folder of QZ Tray (`QZ Tray\demo\js`) there are several JavaScript files.  Two of these are essential for QZ Tray.
