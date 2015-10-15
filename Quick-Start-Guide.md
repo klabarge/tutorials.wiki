@@ -1,6 +1,6 @@
 #What is the minimal code needed for QZ Tray?
 
-QZ Tray ships with a [`sample.html`](https://github.com/qzind/qz-print/blob/1.9/sample.html) page that provides some examples of what the software can do.  While this page may be great for testing out the software, it can sometimes be difficult to tell what exactly is needed to get QZ Tray up and running in your environment.
+QZ Tray ships with a [`sample.html`](https://github.com/qzind/qz-print/blob/1.9/sample.html) page, which is an API for using the software.  While this page may be great for testing out the software, it may have unnecessary code for your environment.
 
 The [`sample.html`](https://github.com/qzind/qz-print/blob/1.9/sample.html) page is a beefy 1164 lines of code.  In this tutorial, we will shrink the code down to under 100 lines.  This will illustrate the code that is essential to properly load QZ Tray in the browser.
 
@@ -25,8 +25,10 @@ The [`sample.html`](https://github.com/qzind/qz-print/blob/1.9/sample.html) page
   In the `sample.html` page, we past the Intermediate Certificate (Public Certificate) directly into this function instead of using the AJAX method.  Look [here](https://github.com/qzind/qz-print/blob/1.9/sample.html#L50) to view the non-AJAX method.
 
    ```js
+      //Deploys QZ Tray
       deployQZ();
-
+   ```
+   ```js
       function getCertificate(callback) {
           $.ajax({
               method: 'GET',
@@ -51,7 +53,9 @@ The [`sample.html`](https://github.com/qzind/qz-print/blob/1.9/sample.html) page
       }
    ```
 
-1. asdfasdf
+1. The following three functions are also necessary for QZ Tray.  `qzDonePrinting()` must be called after each print request, as the software can only handle one at a time.  If this is not done, they will race ahead of each other and cause printing issues.
+
+ As stated in the comments, `qzDonePrinting` is automatically called when `qz.print()` is finished.
 
    ```js
       /**
@@ -70,7 +74,8 @@ The [`sample.html`](https://github.com/qzind/qz-print/blob/1.9/sample.html) page
           }
           return false;
       }
-
+   ```
+   ```js
       /**
        * Returns is the applet is not loaded properly
        */
@@ -91,7 +96,8 @@ The [`sample.html`](https://github.com/qzind/qz-print/blob/1.9/sample.html) page
           }
           return true;
       }
-
+   ```
+   ```js
       /**
        * Automatically gets called when "qz.print()" is finished.
        */
@@ -108,9 +114,11 @@ The [`sample.html`](https://github.com/qzind/qz-print/blob/1.9/sample.html) page
       }
    ```
 
-1. That's it!  The rest of the code in the `sample.html` is either not needed for QZ Tray, a prototype function for printing, or HTML5.
+1. That's it!  The rest of the code in the `sample.html` is either not needed for QZ Tray (used for QZ Print), a prototype function for printing, or HTML5.
 
   If you want to test to see if QZ Tray is properly working, add this function (along with the above code) to a webpage.  This should properly list all of your printers.
+
+  > Note that you may have to use the [non-AJAX method](https://github.com/qzind/qz-print/blob/1.9/sample.html#L50) in the `getCertificate()` function for testing purposes.
 
    ```js
    /***************************************************************************
