@@ -1,6 +1,6 @@
 #What is the minimal code needed for QZ Tray?
 
-QZ Tray ships with a [`sample.html`](https://github.com/qzind/qz-print/blob/1.9/sample.html) page, which is an API for using the software.  While this page may be great for testing out the software, it may have unnecessary code for your environment.
+QZ Tray ships with a [`sample.html`](https://github.com/qzind/qz-print/blob/1.9/sample.html) page, our API for using the software.  While this page may be great for testing out the software, it may have unnecessary code for your environment.
 
 The [`sample.html`](https://github.com/qzind/qz-print/blob/1.9/sample.html) page is a beefy 1164 lines of code.  In this tutorial, we will shrink the code down to under 100 lines.  This will illustrate the code that is essential to properly load QZ Tray in the browser.
 
