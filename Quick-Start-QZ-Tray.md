@@ -22,9 +22,14 @@ The [`sample.html`](https://github.com/qzind/qz-print/blob/1.9/sample.html) page
       <script type="text/javascript">
    ```
 
-1. This next portion of the code is responsible for deploying QZ Tray, getting the trusted certificate, and signing print requests with a private key.  Go to our [Signing Messages](https://qz.io/wiki/signing-messages) tutorial for an in-depth explanation of these functions.
+1. This next portion of the code is responsible for:
+ * Deploying QZ Tray 
+ * Fetching the trusted certificate
+ * Signing print requests using a server-side signing script
 
-  In the `sample.html` page, we past the Intermediate Certificate (Public Certificate) directly into this function instead of using the AJAX method.  Look [here](https://github.com/qzind/qz-print/blob/1.9/sample.html#L50) to view the non-AJAX method.
+ Go to our [Signing Messages](https://qz.io/wiki/signing-messages) tutorial for an in-depth explanation of these functions.
+
+ > **Note:** In the `sample.html` page, we past the Intermediate Certificate (Public Certificate) directly into this function instead of using the AJAX method.  Look [here](https://github.com/qzind/qz-print/blob/1.9/sample.html#L50) to view the non-AJAX method.
 
    ```js
       //Deploys QZ Tray
@@ -38,7 +43,8 @@ The [`sample.html`](https://github.com/qzind/qz-print/blob/1.9/sample.html) page
               async: false,
               success: callback // Data returned from ajax call should be the site certificate
           });
-
+   ```
+   ```js
       function signRequest(toSign, callback) {
           /*
           $.ajax({
@@ -120,7 +126,7 @@ The [`sample.html`](https://github.com/qzind/qz-print/blob/1.9/sample.html) page
 
   If you want to test to see if QZ Tray is properly working, add this function (along with the above code) to a webpage.  This should properly list all of your printers.
 
-  > Note that you may have to use the [non-AJAX method](https://github.com/qzind/qz-print/blob/1.9/sample.html#L50) in the `getCertificate()` function for testing purposes.
+  > **Note:** You may have to use the [non-AJAX method](https://github.com/qzind/qz-print/blob/1.9/sample.html#L50) in the `getCertificate()` function for testing purposes.
 
    ```js
    /***************************************************************************
