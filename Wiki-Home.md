@@ -32,11 +32,11 @@
    * QZ Tray 1.9
      * [1.9 Signing Messages](1.9-signing-messages)
      * [1.9 Removing Applet Fallback](1.9-removing-applet-fallback)
-     * [Detecting Readiness](1.9-getting-started#detecting-readiness)
-     * [Finding Printers](1.9-getting-started#finding-the-printer)
-     * [Raw Printing](1.9-raw-printing)
-     * [PostScript Printing](1.9-postscript-printing)
-     * [Serial Communication](1.9-serial-communication)
+     * [1.9 Detecting Readiness](1.9-getting-started#detecting-readiness)
+     * [1.9 Finding Printers](1.9-getting-started#finding-the-printer)
+     * [1.9 Raw Printing](1.9-raw-printing)
+     * [1.9 PostScript Printing](1.9-postscript-printing)
+     * [1.9 Serial Communication](1.9-serial-communication)
 * Configure Raw Printer
   * [Windows](setting-up-a-raw-printer-in-windows)
   * [Ubuntu Linux](setting-up-a-raw-printer-in-ubuntu-linux)
