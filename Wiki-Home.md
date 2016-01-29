@@ -26,17 +26,6 @@
   * [1.9 Getting Started](1.9-getting-started)
   * [1.8 QuickStart](1.8-quickstart)
   * [1.8 Import Certificate](1.8-import-certificate)
-* Code Examples
-   * QZ Tray 2.0
-     * [2.0 Signing Messages](2.0-signing-messages)
-   * QZ Tray 1.9
-     * [1.9 Signing Messages](1.9-signing-messages)
-     * [1.9 Removing Applet Fallback](1.9-removing-applet-fallback)
-     * [1.9 Detecting Readiness](1.9-getting-started#detecting-readiness)
-     * [1.9 Finding Printers](1.9-getting-started#finding-the-printer)
-     * [1.9 Raw Printing](1.9-raw-printing)
-     * [1.9 PostScript Printing](1.9-postscript-printing)
-     * [1.9 Serial Communication](1.9-serial-communication)
 * Configure Raw Printer
   * [Windows](setting-up-a-raw-printer-in-windows)
   * [Ubuntu Linux](setting-up-a-raw-printer-in-ubuntu-linux)
