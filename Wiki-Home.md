@@ -28,7 +28,7 @@
   * [1.8 Import Certificate](1.8-import-certificate)
 * Code Examples
    * QZ Tray 2.0
-     *[2.0 Signing Messages](2.0-signing-messages)
+    * [2.0 Signing Messages](2.0-signing-messages)
    * QZ Tray 1.9
     * [1.9 Signing Messages](1.9-signing-messages)
     * [1.9 Removing Applet Fallback](1.9-removing-applet-fallback)
