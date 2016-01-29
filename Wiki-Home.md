@@ -1,6 +1,6 @@
 * [FAQ](faq)
 * QZ Tray
-  * QZ Tray 2.0
+  * 2.0 Code Examples
     * [2.0 Getting Started](2.0-getting-started)
     * [2.0 Signing Messages](2.0-signing-messages)
     * [2.0 QuickStart](2.0-quick-start)
@@ -9,7 +9,7 @@
     * [2.0 Serial Communication](2.0-serial-communication)
     * [2.0 USB Communication](2.0-usb-communication)
     * [2.0 Override RSVP](2.0-override-rsvp)
-  * QZ Tray 1.9
+  * 1.9 Code Examples
     * [1.9 Getting Started](1.9-getting-started)
     * [1.9 Signing Messages](1.9-signing-messages)
     * [1.9 QuickStart](1.9-quick-start)
