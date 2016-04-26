@@ -4,7 +4,7 @@
 
 1. General Questions
  * [How does the certificate licensing work?](#how-does-the-certificate-licensing-work)
- * [How to suppress print warning dialogues?](#how-do-i-suppress-the-print-warning-dialogues)
+ * [How to suppress print warning dialogues?](#how-do-i-suppress-the-warning-dialogues)
  * [How much does QZ Tray cost?](#how-much-does-qz-tray-cost)
  * [Can a new version be installed on top of an old version?](#can-a-new-version-be-installed-on-top-of-an-old-version)
  * [Does QZ Tray support HTTPS?](#does-qz-tray-support-https-ssl)
@@ -41,7 +41,7 @@
  * **Note:**  QZ Tray 2.0 is not backwards compatible with QZ tray 1.9.
 
 ### Does QZ Tray support HTTPS (SSL)?
- * Yes, QZ Tray currently supports web pages hosted with 2048-bit SSL encryption using a just-in-time certificate installation method (all OSs require the certificate to be installed and trusted locally by your PC). Questions or concerns about the certificate installation can be directed at https://qz.io/support.  For a specific list of supported browsers, see [Web Browsers](#web-browsers) below.
+ * Yes, we currently support web pages hosted with 2048-bit SSL encryption using a just-in-time certificate installation method (all OSs require the certificate to be installed and trusted locally by your PC). Questions or concerns about the certificate installation can be directed at https://qz.io/support.  For a specific list of supported browsers, see [Web Browsers](#web-browsers) below.
 
 ***
 
@@ -84,7 +84,7 @@
 ### Troubleshooting
 
 #### How do I debug QZ Tray?
- * The recommended approach for getting verbose output from QZ Tray is to launch QZ Tray from command line.  This will expose the Java Console with detailed information about debug messages and exceptions including full backtrace of where a particular exception occurred.
+ * The recommended approach for getting verbose output from QZ Tray is to launch the software from command line.  This will expose the Java Console with detailed information about debug messages and exceptions including full backtrace of where a particular exception occurred.
 
  * QZ Tray launches with `512MB` of memory.  We must specify `-Xms512M` in the command in order to prevent unexpected behavior and crashing.  More memory can be allocated but should not be necessary.
 
@@ -115,13 +115,13 @@
 ### Why won't QZ Tray load?
  1. Sometimes custom `JAVA_HOME` environmental variables will prevent QZ Tray from loading.  In windows this can be checked by going to **System > Advanced system settings > Environment Variables**
 
- 1. Corrupt Java installation may prevent QZ Tray from loading.  A corrupt Java installation is fairly common in Windows, and can be resolved by reinstalling Java. We recommend using a Java [offline installer](https://java.com/en/download/manual.jsp) when reinstalling.
+ 1. A corrupt Java installation may prevent the software from loading.  A corrupt Java installation is fairly common in Windows, and can be resolved by reinstalling Java. We recommend using a Java [offline installer](https://java.com/en/download/manual.jsp) when reinstalling.
 
 ### Why can't I list my printers?
 
 1. Mac
 
- We have experienced issues on El Capitan where Java is unable to detect printers. Note that is *entirely a Java bug.*
+ Due to an upstream bug with Java, 
 
  The current workaround is to:
   * Open System Preferences
