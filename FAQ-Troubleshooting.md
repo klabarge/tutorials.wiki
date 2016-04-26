@@ -41,7 +41,7 @@
  * **Note:**  QZ Tray 2.0 is not backwards compatible with QZ tray 1.9.
 
 ### Does QZ Tray support HTTPS (SSL)?
- * Yes, QZ Tray currently supports web pages hosted with 2048-bit SSL encryption using a just-in-time certificate installation method (all OSs require the certificate to be installed and trusted locally by your PC). Questions or concerns about the certificate installation can be directed at https://qz.io/support.  For a specific list of supported browsers, see [Web Browsers](#web-browsers) above.
+ * Yes, QZ Tray currently supports web pages hosted with 2048-bit SSL encryption using a just-in-time certificate installation method (all OSs require the certificate to be installed and trusted locally by your PC). Questions or concerns about the certificate installation can be directed at https://qz.io/support.  For a specific list of supported browsers, see [Web Browsers](#web-browsers) below.
 
 ***
 
