@@ -3,17 +3,21 @@
 * :white_check_mark: 2.0 | :white_check_mark: 1.9 | [...](Roadmap)
 
 1. [General Questions](#how-does-the-certificate-licensing-work)
- * How does the certificate licensing work
- * How to suppress print warning dialogues
- * How much doe QZ Tray cost
- * Can you install QZ Tray over an older version
- * Does QZ Tray support HTTPS
+ * [How does the certificate licensing work?](#how-does-the-certificate-licensing-work)
+ * [How to suppress print warning dialogues?](#how-to-suppress-print-warning-dialogues)
+ * [How much does QZ Tray cost?](#how-much-does-qz-tray-cost)
+ * [Can you install QZ Tray over an older version?](can-you-install-qz-tray-over-an-older-version)
+ * [Does QZ Tray support HTTPS?](does-qz-tray-support-https)
 1. [Minimum Requirements](#what-are-the-minimum-system-requirements)
- * Java
- * OS
- * Web Browser
+ * [Java](#java-versions)
+ * [OS](#operating-systems)
+ * [Browser]#(web-browsers)
 1. [Troubleshooting](#troubleshooting)
- * How do I debug QZ Tray
+ * [How do I debug QZ Tray?](#how-do-i-debug-qz-tray)
+ * [Why won't QZ Tray load?](#why-wont-qz-tray-load)
+ * [Why can't I list my printers?](#why-cant-i-list-my-printers)
+ * [How do I debug WebSockets?](how-do-i-debug-websockets)
+ * [Why do I receive invalid JSON?](#why-do-i-receive-invalid-json)
 
 ### How does the certificate licensing work?
  * When you [purchase Premium Support](http://buy.qz.io/) you are granted the ability to generate an Intermediate Certificate and a public/private key pair to suppress all warning dialogues.  This Certificate has:
@@ -108,12 +112,12 @@
    java -jar /opt/qz-tray/qz-tray.jar
    ```
 
-### QZ Tray will not load
+### Why won't QZ Tray load?
  1. Sometimes custom `JAVA_HOME` environmental variables will prevent QZ Tray from loading.  In windows this can be checked by going to System > Advanced system settings > Environment Variables
 
  1. Corrupt Java installation may prevent QZ Tray from loading.  A corrupt Java installation is fairly common in Windows, and can be resolved by reinstalling Java. We recommend using a Java [offline installer](https://java.com/en/download/manual.jsp) when reinstalling.
 
-### Cannot find printers
+### Why can't I list my printers?
 
 1. Mac
 
@@ -153,7 +157,7 @@ By default, QZ Tray suppresses verbose websocket information from the console, h
    deployQZ(null, true);  // usage: deployQZ(hostname, debug);
    ```
 
-### Invalid JSON
+### Why do I receive invalid JSON?
  * If the browser console says `Invalid JSON`, try changing your HTTP headers in the sign-message example to use `text/plain` instead of `application/json`.  In PHP, this is done via:
 
    ```diff
