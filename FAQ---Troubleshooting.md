@@ -36,8 +36,6 @@
 ### How much does QZ Tray cost?
  * QZ Tray is free.  Organizations wishing to print silently are required to purchase a certificate from QZ Industries, LLC or implement their [own root certificate](2.0-Signing-Messages#prerequisites).  Pricing options can be found on QZ's homepage at https://qz.io.
 
-***
-
 ### Can a new version be installed on top of an old version?
  * Yes, installation of a new version will succeed even if an older version is present and/or running.
  * **Note:**  QZ Tray 2.0 is not backwards compatible with QZ tray 1.9.
@@ -113,7 +111,7 @@
    ```
 
 ### Why won't QZ Tray load?
- 1. Sometimes custom `JAVA_HOME` environmental variables will prevent QZ Tray from loading.  In windows this can be checked by going to System > Advanced system settings > Environment Variables
+ 1. Sometimes custom `JAVA_HOME` environmental variables will prevent QZ Tray from loading.  In windows this can be checked by going to **System > Advanced system settings > Environment Variables**
 
  1. Corrupt Java installation may prevent QZ Tray from loading.  A corrupt Java installation is fairly common in Windows, and can be resolved by reinstalling Java. We recommend using a Java [offline installer](https://java.com/en/download/manual.jsp) when reinstalling.
 
