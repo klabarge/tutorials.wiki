@@ -6,8 +6,8 @@
  * [How does the certificate licensing work?](#how-does-the-certificate-licensing-work)
  * [How to suppress print warning dialogues?](#how-do-i-suppress-the-print-warning-dialogues)
  * [How much does QZ Tray cost?](#how-much-does-qz-tray-cost)
- * [Can you install QZ Tray over an older version?](#can-you-install-qz-tray-over-an-older-version)
- * [Does QZ Tray support HTTPS?](#does-qz-tray-support-https)
+ * [Can a new version be installed on top of an old version?](#can-a-new-version-be-installed-on-top-of-an-old-version)
+ * [Does QZ Tray support HTTPS?](#does-qz-tray-support-https-ssl)
 1. Minimum Requirements
  * [Java](#java-versions)
  * [OS](#operating-systems)
