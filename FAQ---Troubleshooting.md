@@ -86,28 +86,30 @@
 #### How do I debug QZ Tray?
  * The recommended approach for getting verbose output from QZ Tray is to launch QZ Tray from command line.  This will expose the Java Console with detailed information about debug messages and exceptions including full backtrace of where a particular exception occurred.
 
+ * QZ Tray launches with `512MB` of memory.  We must specify `-Xms512M` in the command in order to prevent unexpected behavior and crashing.  More memory can be allocated but should not be necessary.
+
    **Basic syntax**
 
    ```bash
-   java -jar qz-tray.jar
+   java -Xms512M -jar qz-tray.jar
    ```
 
    **Windows**
 
    ```cmd
-   java -jar "%PROGRAMFILES%\QZ Tray\qz-tray.jar"
+   java -Xms512M -jar "%PROGRAMFILES%\QZ Tray\qz-tray.jar"
    ```
 
    **Mac OS X**
 
    ```bash
-   /Applications/QZ\ Tray.app/Contents/MacOS/QZ\ Tray
+   java -Xms512M -jar /Applications/QZ\ Tray.app/qz-tray.jar
    ```
 
    **Linux/Other**
 
    ```bash
-   java -jar /opt/qz-tray/qz-tray.jar
+   java -Xms512M -jar /opt/qz-tray/qz-tray.jar
    ```
 
 ### Why won't QZ Tray load?
