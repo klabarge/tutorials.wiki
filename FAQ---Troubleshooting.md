@@ -2,21 +2,21 @@
 
 * :white_check_mark: 2.0 | :white_check_mark: 1.9 | [...](Roadmap)
 
-1. [General Questions](#how-does-the-certificate-licensing-work)
+1. General Questions
  * [How does the certificate licensing work?](#how-does-the-certificate-licensing-work)
  * [How to suppress print warning dialogues?](#how-do-i-suppress-the-print-warning-dialogues)
  * [How much does QZ Tray cost?](#how-much-does-qz-tray-cost)
  * [Can you install QZ Tray over an older version?](#can-you-install-qz-tray-over-an-older-version)
  * [Does QZ Tray support HTTPS?](#does-qz-tray-support-https)
-1. [Minimum Requirements](#what-are-the-minimum-system-requirements)
+1. Minimum Requirements
  * [Java](#java-versions)
  * [OS](#operating-systems)
- * [Browser]#(web-browsers)
-1. [Troubleshooting](#troubleshooting)
+ * [Browser](#web-browsers)
+1. Troubleshooting
  * [How do I debug QZ Tray?](#how-do-i-debug-qz-tray)
  * [Why won't QZ Tray load?](#why-wont-qz-tray-load)
  * [Why can't I list my printers?](#why-cant-i-list-my-printers)
- * [How do I debug WebSockets?](how-do-i-debug-websockets)
+ * [How do I debug WebSockets?](#how-do-i-debug-websockets)
  * [Why do I receive invalid JSON?](#why-do-i-receive-invalid-json)
 
 ### How does the certificate licensing work?
