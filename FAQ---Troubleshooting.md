@@ -4,10 +4,10 @@
 
 1. [General Questions](#how-does-the-certificate-licensing-work)
  * [How does the certificate licensing work?](#how-does-the-certificate-licensing-work)
- * [How to suppress print warning dialogues?](#how-to-suppress-print-warning-dialogues)
+ * [How to suppress print warning dialogues?](#how-do-i-suppress-the-print-warning-dialogues)
  * [How much does QZ Tray cost?](#how-much-does-qz-tray-cost)
- * [Can you install QZ Tray over an older version?](can-you-install-qz-tray-over-an-older-version)
- * [Does QZ Tray support HTTPS?](does-qz-tray-support-https)
+ * [Can you install QZ Tray over an older version?](#can-you-install-qz-tray-over-an-older-version)
+ * [Does QZ Tray support HTTPS?](#does-qz-tray-support-https)
 1. [Minimum Requirements](#what-are-the-minimum-system-requirements)
  * [Java](#java-versions)
  * [OS](#operating-systems)
@@ -30,7 +30,7 @@
  * The purchase of the premium version also provides technical support for one year.  The Technical Support Team of QZ Industries, LLC will work diligently to help you integrate QZ Tray into your environment.  All questions are promised to be answered as fast as possible (usually well within a 24-hour period).
 
 
-### How do you suppress the warning dialogues?
+### How do I suppress the warning dialogues?
  * In order to suppress print warning dialogues, all print requests must be signed using the Intermediate Certificate and private key.  An in-depth tutorial explaining how to do this can be [found here](https://qz.io/wiki/2.0-signing-messages).
 
 ### How much does QZ Tray cost?
