@@ -117,7 +117,7 @@
 #### Cannot Launch Software
  1. Sometimes custom `JAVA_HOME` environmental variables will prevent QZ Tray from loading.  If the software can be launched [via the command line](#debugging-qz-tray) this is likely the case. In windows this can be checked by going to **System > Advanced system settings > Environment Variables**
 
- 1. A corrupt Java installation may prevent the software from loading.  A corrupt Java installation is fairly common in Windows, and can be resolved by reinstalling Java. We recommend using a Java [offline installer](https://java.com/en/download/manual.jsp) when reinstalling.
+ 1. A corrupt Java installation may prevent the software from loading.  A corrupt Java installation is fairly common in Windows, and can be resolved by reinstalling both 32-bit and 64-bit versions Java. We recommend using a Java [offline installer](https://java.com/en/download/manual.jsp) when reinstalling.
 
 #### Cannot List Printers
 
