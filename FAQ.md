@@ -9,7 +9,6 @@
  * [How do you suppress print warning dialogues?](#suppressing-warnings)
  * [How much does QZ Tray cost?](#qz-tray-cost)
  * [Can a new version be installed on top of an old version?](#installing-new-version)
- * [Does QZ Tray support HTTPS?](#does-qz-tray-support-https-ssl)
 1. Minimum Requirements
  * [Java](#java-versions)
  * [OS](#operating-systems)
