@@ -1,51 +1,54 @@
-### Compatibility
+### Compatibility 
 
 * :white_check_mark: 2.0 | :white_check_mark: 1.9 | [...](Roadmap)
 
+***
+
 1. General Questions
- * [How does the certificate licensing work?](#how-does-the-certificate-licensing-work)
- * [How to suppress print warning dialogues?](#how-do-i-suppress-the-warning-dialogues)
- * [How much does QZ Tray cost?](#how-much-does-qz-tray-cost)
- * [Can a new version be installed on top of an old version?](#can-a-new-version-be-installed-on-top-of-an-old-version)
+ * [How does the certificate licensing work?](#licensing)
+ * [How do you suppress print warning dialogues?](#suppressing-warnings)
+ * [How much does QZ Tray cost?](#qz-tray-cost)
+ * [Can a new version be installed on top of an old version?](#installing-new-version)
  * [Does QZ Tray support HTTPS?](#does-qz-tray-support-https-ssl)
 1. Minimum Requirements
  * [Java](#java-versions)
  * [OS](#operating-systems)
  * [Browser](#web-browsers)
 1. Troubleshooting
- * [How do I debug QZ Tray?](#how-do-i-debug-qz-tray)
- * [Why won't QZ Tray load?](#why-wont-qz-tray-load)
- * [Why can't I list my printers?](#why-cant-i-list-my-printers)
- * [How do I debug WebSockets?](#how-do-i-debug-websockets)
- * [Why do I receive invalid JSON?](#why-do-i-receive-invalid-json)
+ * [How do I debug QZ Tray?](#debugging-qz-tray)
+ * [Why won't QZ Tray load?](#cannot-launch-software)
+ * [Why can't I list my printers?](#cannot-list-printers)
+ * [How do I debug WebSockets?](#debugging-websockets)
+ * [Why do I receive invalid JSON?](#invalid-json)
 
-### How does the certificate licensing work?
- * When you [purchase Premium Support](http://buy.qz.io/) you are granted the ability to generate an Intermediate Certificate and a public/private key pair to suppress all warning dialogues.  This Certificate has:
+***
+
+### General
+
+#### Licensing
+ * When you [purchase Premium Support](http://buy.qz.io/) you are granted the ability to generate an Intermediate Certificate and a public/private key pair to suppress all warning dialogues.  This certificate has:
 
   * No client/user limitations
   * No domain restrictions
 
    *A single license will suffice for 99% of organizations*
 
- * The purchase of the premium version also provides technical support for one year.  The Technical Support Team of QZ Industries, LLC will work diligently to help you integrate QZ Tray into your environment.  All questions are promised to be answered as fast as possible (usually well within a 24-hour period).
+ * The purchase of the premium version also provides technical support for one year.  The Technical Support Team of QZ Industries, LLC will work diligently to help integrate the software into your environment.  All questions are promised to be answered as fast as possible (usually well within a 24-hour period).
 
 
-### How do I suppress the warning dialogues?
+#### Suppressing Warnings
  * In order to suppress print warning dialogues, all print requests must be signed using the Intermediate Certificate and private key.  An in-depth tutorial explaining how to do this can be [found here](https://qz.io/wiki/2.0-signing-messages).
 
-### How much does QZ Tray cost?
+#### QZ Tray Cost
  * QZ Tray is free.  Organizations wishing to print silently are required to purchase a certificate from QZ Industries, LLC or implement their [own root certificate](2.0-Signing-Messages#prerequisites).  Pricing options can be found on QZ's homepage at https://qz.io.
 
-### Can a new version be installed on top of an old version?
- * Yes, installation of a new version will succeed even if an older version is present and/or running.
+#### Installing New Version
+ * Installation of a new version will succeed even if an older version is present and/or running.
  * **Note:**  QZ Tray 2.0 is not backwards compatible with QZ tray 1.9.
-
-### Does QZ Tray support HTTPS (SSL)?
- * Yes, we currently support web pages hosted with 2048-bit SSL encryption using a just-in-time certificate installation method (all OSs require the certificate to be installed and trusted locally by your PC). Questions or concerns about the certificate installation can be directed at https://qz.io/support.  For a specific list of supported browsers, see [Web Browsers](#web-browsers) below.
 
 ***
 
-### What are the minimum system requirements?
+### Minimum System Requirements
 
 #### Java Versions
    
@@ -83,10 +86,10 @@
 
 ### Troubleshooting
 
-#### How do I debug QZ Tray?
+#### Debugging QZ Tray
  * The recommended approach for getting verbose output from QZ Tray is to launch the software from command line.  This will expose the Java Console with detailed information about debug messages and exceptions including full backtrace of where a particular exception occurred.
 
- * QZ Tray launches with `512MB` of memory.  We must specify `-Xms512M` in the command in order to prevent unexpected behavior and crashing.  More memory can be allocated but should not be necessary.
+ * QZ Tray launches with `512MB` of memory.  We must specify `-Xms512M` in the command in order to prevent unexpected behavior and crashing. This unnecessary for Mac unless following the basic syntax (`java -jar qz-tray.jar`) . More memory can be allocated but should not be necessary.
 
    **Basic syntax**
 
@@ -103,7 +106,7 @@
    **Mac OS X**
 
    ```bash
-   java -Xms512M -jar /Applications/QZ\ Tray.app/qz-tray.jar
+   /Applications/QZ\ Tray.app/Contents/MacOS/QZ\ Tray
    ```
 
    **Linux/Other**
@@ -112,16 +115,16 @@
    java -Xms512M -jar /opt/qz-tray/qz-tray.jar
    ```
 
-### Why won't QZ Tray load?
- 1. Sometimes custom `JAVA_HOME` environmental variables will prevent QZ Tray from loading.  In windows this can be checked by going to **System > Advanced system settings > Environment Variables**
+#### Cannot Launch Software
+ 1. Sometimes custom `JAVA_HOME` environmental variables will prevent QZ Tray from loading.  If the software can be launched [via the command line](#debugging-qz-tray) this is likely the case. In windows this can be checked by going to **System > Advanced system settings > Environment Variables**
 
  1. A corrupt Java installation may prevent the software from loading.  A corrupt Java installation is fairly common in Windows, and can be resolved by reinstalling Java. We recommend using a Java [offline installer](https://java.com/en/download/manual.jsp) when reinstalling.
 
-### Why can't I list my printers?
+#### Cannot List Printers
 
 1. Mac
 
- Due to an upstream bug with Java, 
+ Due to an upstream bug with Java, printer listings may fail on Mac.
 
  The current workaround is to:
   * Open System Preferences
@@ -137,11 +140,11 @@
 
  The workaround is to remove the offending printer or printer driver.
 
-### How do I debug WebSockets?
+#### Debugging WebSockets
 
 By default, QZ Tray suppresses verbose websocket information from the console, however occasionally this information may be useful for debugging/troubleshooting connectivity issues.
 
-#### Debugging WebSockets in 2.0
+##### Debugging WebSockets in 2.0
 
    * **2.0 Only** - Using the [`qz.api.showDebug(...)`](https://qz.io/api/qz.api#.showDebug) API option, verbose connection details will logged to the browser's console.
 
@@ -149,7 +152,7 @@ By default, QZ Tray suppresses verbose websocket information from the console, h
    qz.api.showDebug(true);  // must be called prior to calling qz.websocket.connect()
    ```
 
-#### Debugging WebSockets in 1.9
+##### Debugging WebSockets in 1.9
 
    * **1.9 Only** - Using the [`deployQZ(...)`](https://github.com/qzind/qz-print/blob/1.9/js/qz-websocket.js#L50) API option, verbose connection details will logged to the browser's console.
 
@@ -157,7 +160,7 @@ By default, QZ Tray suppresses verbose websocket information from the console, h
    deployQZ(null, true);  // usage: deployQZ(hostname, debug);
    ```
 
-### Why do I receive invalid JSON?
+### Invalid JSON
  * If the browser console says `Invalid JSON`, try changing your HTTP headers in the sign-message example to use `text/plain` instead of `application/json`.  In PHP, this is done via:
 
    ```diff
