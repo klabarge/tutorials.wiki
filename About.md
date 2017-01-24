@@ -16,7 +16,7 @@ Tres is a master of all things IT.  He has a deep understanding of how operating
 * Desktop specialist
 
 ### Lite Finocchiaro
-If you are utilizing a raw language for printing, Lite is your guy.  He reads those dry, confusing programming guides and has fun doing it. You won't a person with more raw printing knowledge on the web.
+If you are utilizing a raw language for printing, Lite is your guy.  He reads those dry, confusing programming guides and has fun doing it. You won't find a person with more raw printing knowledge on the web.
 * Founder
 * Raw printing expert (ZPL, EPL, ESCP, etc)
 * Billing
