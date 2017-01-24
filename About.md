@@ -16,8 +16,7 @@ Tres is a master of all things IT.  He has a deep understanding of how operating
 * Desktop specialist
 
 ### Lite Finocchiaro
-If you are utilizing a raw language for printing, Lite is your guy.  He reads those dry, confusing programming guides and has fun doing it. You won't find a more knowledgeable person on the web.
-
+If you are utilizing a raw language for printing, Lite is your guy.  He reads those dry, confusing programming guides and has fun doing it. You won't a person with more raw printing knowledge on the web.
 * Founder
 * Raw printing expert (ZPL, EPL, ESCP, etc)
 * Billing
@@ -26,7 +25,7 @@ If you are utilizing a raw language for printing, Lite is your guy.  He reads th
 
 ### Kyle LaBarge 
 
-Kyle will help you get started with the product and replicate any issue to resolve and/or discover bugs. Whether you're running Mac, Windows, Linux (Debian, RHEL) with any back-end including Apache, IIS, Tomcat, you're in good hands.
+Kyle is the support leg of the company, lead quality control and the main contact point for installing client certificates/licensing.
 
 * Product support (Desktop, installer, API)
 * Signing specialist (PHP, .NET, etc.)
