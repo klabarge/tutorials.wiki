@@ -1,24 +1,25 @@
-### Compatibility 
+### Compatibility
 
-* :white_check_mark: 2.0 | :white_check_mark: 1.9 | [...](Roadmap)
+* :white_check_mark: 2.1 | :white_check_mark: 2.0 | :white_check_mark: 1.9 | [...](Roadmap)
 
 ***
 
 1. General Questions
- * [How does the certificate licensing work?](#licensing)
- * [How do you suppress print warning dialogues?](#suppressing-warnings)
- * [How much does QZ Tray cost?](#qz-tray-cost)
- * [Can a new version be installed on top of an old version?](#installing-new-version)
+   * [How does the certificate licensing work?](#licensing)
+   * [How do you suppress print warning dialogues?](#suppressing-warnings)
+   * [How much does QZ Tray cost?](#qz-tray-cost)
+   * [Can a new version be installed on top of an old version?](#installing-new-version)
 1. Minimum Requirements
- * [Java](#java-versions)
- * [OS](#operating-systems)
- * [Browser](#web-browsers)
+   * [Java](#java-versions)
+   * [OS](#operating-systems)
+   * [Browser](#web-browsers)
 1. Troubleshooting
- * [How do I debug QZ Tray?](#debugging-qz-tray)
- * [Why won't QZ Tray load?](#cannot-launch-software)
- * [Why can't I list my printers?](#cannot-list-printers)
- * [How do I debug WebSockets?](#debugging-websockets)
- * [Why do I receive invalid JSON?](#invalid-json)
+   * [How do I debug QZ Tray?](#debugging-qz-tray)
+   * [Why won't QZ Tray load?](#cannot-launch-software) 
+   * [Why can't I list my printers?](#cannot-list-printers)
+   * [Why is my thermal printer only printing text characters?](#raw-printer-queues)
+   * [How do I debug WebSockets?](#debugging-websockets)
+   * [Why do I receive invalid JSON?](#invalid-json)
 
 ***
 
@@ -30,7 +31,7 @@
   * No client/user limitations
   * No domain restrictions
 
-   *A single license will suffice for 99% of organizations*
+    *A single license will suffice for 99% of organizations*
 
  * The purchase of the premium version also provides technical support for one year.  The Technical Support Team of QZ Industries, LLC will work diligently to help integrate the software into your environment.  All questions are promised to be answered as fast as possible (usually well within a 24-hour period).
 
@@ -53,18 +54,22 @@
    
 | Product           | Minimum Version             |
 | ------------------|-----------------------------|
-| QZ Tray           | Java 7 / OpenJDK 1.7*       |
-| QZ Print          | Java 6 / OpenJDK 1.6        |
+| QZ Tray 2.1          | Java 8 / OpenJDK 1.8*       |
+| QZ Tray 2.0          | Java 7 / OpenJDK 1.7*       |
+| QZ Tray 1.9          | Java 7 / OpenJDK 1.7        |
+| QZ Print 1.9         | Java 6 / OpenJDK 1.6        |
 
-\*HTML printing in QZ Tray 2.0 requires Java 8 + Java FX
+\*HTML printing in QZ Tray 2.x requires Java 8 + Java FX.<br>
 
 #### Operating Systems
 
 | Operating System  | Minimum Version                |
 | ------------------|--------------------------------|
 | Apple OS X        | OS X 10.7 Lion or higher*      |
-| Microsoft Windows | Windows XP or higher*         |
+| Microsoft Windows | Windows XP or higher*          |
 | Linux             | Ubuntu 12.04 Precise or higher |
+
+> Version 2.0 or higher requires `512MB` of free memory (RAM), recommends `6GB` or higher total system memory for raster graphics.
 
 \*Safari 5.1.7 is bundled with Lion but is not supported.  Alternate browser required.<br>
 \*Windows XP requires manual certificate installation. Will prompt at install time.
@@ -79,13 +84,21 @@
 | Internet Explorer | IE 10 or higher*            |
 | Microsoft Edge    | 20.x or higher*             |
 \* Firefox requires a [browser restart for HTTPS](using-qz-tray#firefox-steps)<br>
-\* IE/Edge on domain networks require [Automatically detect intranet network](https://cloud.githubusercontent.com/assets/6345473/14730158/20bbc480-0812-11e6-93fe-81a175326ecf.png) unchecked.
+\* IE/Edge on domain networks require external DNS access to `localhost.qz.io` due to a [Local Intranet Limitation](https://github.com/qzind/qz-print/issues/39#issue-87042860).
 
 ***
 
 ### Troubleshooting
 
 #### Debugging QZ Tray
+
+##### Logs
+ * QZ Tray places log files in the following locations:
+   * Windows:  `%APPDATA%\qz`
+   * Mac: `~/Library/Application Support/qz`
+   * Linux: `~/.qz`
+
+##### Console Logs
  * The recommended approach for getting verbose output from QZ Tray is to launch the software from command line.  This will expose the Java Console with detailed information about debug messages and exceptions including full backtrace of where a particular exception occurred.
 
  * QZ Tray launches with `512MB` of memory.  We must specify `-Xms512M` in the command in order to prevent unexpected behavior and crashing. This unnecessary for Mac unless following the basic syntax (`java -jar qz-tray.jar`) . More memory can be allocated but should not be necessary.
@@ -115,29 +128,51 @@
    ```
 
 #### Cannot Launch Software
+ 1. A corrupt Java installation may prevent the software from installing or loading.  A corrupt Java installation is fairly common in Windows, and can be resolved by reinstalling Java using the Java [offline installer](https://java.com/en/download/manual.jsp).  The offline installer has been reported to fix many issues with corrupt Java installations.  Take a look at [this guide](upgrading-java) for our recommended steps on reinstalling Java on all platforms. <br><br>**Signs of a corrupt Java install:**
+
+    > `Creating keystore for ws://localhost...`<br>` - [failed] Creating a CA keypair...`<br><br>... or ...<br><br>
+    > **`java -version`**<br>`"An error has occurred while processing the shared archive file. Unable to unmap shared space. Error occurred during initialization of VM. Unable to use shared archive."`
+
  1. Sometimes custom `JAVA_HOME` environmental variables will prevent QZ Tray from loading.  If the software can be launched [via the command line](#debugging-qz-tray) this is likely the case. In windows this can be checked by going to **System > Advanced system settings > Environment Variables**
 
- 1. A corrupt Java installation may prevent the software from loading.  A corrupt Java installation is fairly common in Windows, and can be resolved by reinstalling both 32-bit and 64-bit versions Java. We recommend using a Java [offline installer](https://java.com/en/download/manual.jsp) when reinstalling.
+
+
+ 1. **Images/PDFs cause software to stop working**: More commonly `Cannot call method public void qz.ws.PrintSocketClient#onMessage`, this is generally a sign that the JVM has hit an unrecoverable error.  The most common cause is large print operations on a 32-bit JVM.  A temporary workaround is to specify [`{ rasterize: false }`](https://qz.io/wiki/2.0-Pixel-Printing#rasterize) in the configuration, but this will only fix PDFs.  A permanent solution is to switch to a 64-bit JVM which allocates a larger heap space.  If 32-bit is required, additional heap space may be allocated via [command-line](#troubleshooting).
+
+ 1. **32-bit vs. 64-bit:** Some 64-bit workstations have both 32-bit and 64-bit Java versions installed.  If both are needed, make sure both are upgraded, otherwise, removing the 32-bit version is advised to assist with the troubleshooting process.
+
+ 1. **Insufficient Java Version** `"A Java Exception has occurred"` may appear if attempting to launch against an outdated Java version.  For a list of minimum Java requirements see [Java Versions](#java-versions).
+
+ 1. **Disk Corrupted:** Always try `fsck` (Linux), `Disk Utility` (MacOS) or `chkdsk` (Windows).  Physical drives can show strange symptoms when they are beginning to fail however SSDs hard drives are susceptible to a condition called "worn bits" or more properly "SSD Endurance" which is responsible for re-using NAND flash memory.  This process should be self-healing but on occasion can cause issues with certain drive firmwares.  Make sure to scan your disk for health when encountering launch issues.
 
 #### Cannot List Printers
 
 1. Mac
 
- Due to an upstream bug with Java, printer listings may fail on Mac.
+   Due to an upstream bug with Java, printer listings may fail on Mac.
 
- The current workaround is to:
-  * Open System Preferences
-  * Printers and Scanners
-  * Right Click > Reset Printing System
-  * Re-add all printers
+   The current workaround is to:
+   * Open System Preferences
+   * Printers and Scanners
+   * Right Click > Reset Printing System
+   * Re-add all printers
 
- We realize this is not ideal, but have found no another work-around on Mac.
+   We realize this is not ideal, but have found no another work-around on Mac.
 
 1. Windows
 
- Although rare, there are scenarios of not being able to list printers, only being able to list one printer, or listing printers takes several minutes to complete.  This is likely caused by a driver conflict between the offending printer driver and the print spooler, resulting in the entire print subsystem to hang.
+   Although rare, there are scenarios of not being able to list printers, only being able to list one printer, or listing printers takes several minutes to complete.  This is likely caused by a driver conflict between the offending printer driver and the print spooler, resulting in the entire print subsystem to hang.
 
- The workaround is to remove the offending printer or printer driver.
+   The workaround is to remove the offending printer or printer driver.
+
+#### Raw Printer Queues
+
+If your thermal or label printer has undesired results, it may be improperly configured. Here are our tutorials for setting up a printer to receive raw languages on each platform:
+ * [Windows](https://qz.io/wiki/setting-up-a-raw-printer-in-windows)
+ * [OS X](https://qz.io/wiki/setting-up-a-raw-printer-in-osx)
+ * [Linux](https://qz.io/wiki/setting-up-a-raw-printer-in-ubuntu-linux)
+
+**Note:** Some Windows drivers, such as Zebra's ZDesigner driver for Microsoft Windows, will support raw printing alongside pixel-based/PostScript printing. You may use those drivers or a raw-generic/text-only driver to send raw commands, but the generic driver will not be able to print images/PDF/HTML.
 
 #### Debugging WebSockets
 
@@ -145,7 +180,7 @@ By default, QZ Tray suppresses verbose websocket information from the console, h
 
 ##### Debugging WebSockets in 2.0
 
-   * **2.0 Only** - Using the [`qz.api.showDebug(...)`](https://qz.io/api/qz.api#.showDebug) API option, verbose connection details will logged to the browser's console.
+* **2.0 Only** - Using the [`qz.api.showDebug(...)`](https://qz.io/api/qz.api#.showDebug) API option, verbose connection details will logged to the browser's console.
 
    ```javascript
    qz.api.showDebug(true);  // must be called prior to calling qz.websocket.connect()
@@ -153,14 +188,23 @@ By default, QZ Tray suppresses verbose websocket information from the console, h
 
 ##### Debugging WebSockets in 1.9
 
-   * **1.9 Only** - Using the [`deployQZ(...)`](https://github.com/qzind/qz-print/blob/1.9/js/qz-websocket.js#L50) API option, verbose connection details will logged to the browser's console.
+* **1.9 Only** - Using the [`deployQZ(...)`](https://github.com/qzind/qz-print/blob/1.9/js/qz-websocket.js#L50) API option, verbose connection details will logged to the browser's console.
 
    ```javascript
-   deployQZ(null, true);  // usage: deployQZ(hostname, debug);
+    deployQZ(null, true);  // usage: deployQZ(hostname, debug);
    ```
 
-### Invalid JSON
- * If the browser console says `Invalid JSON`, try changing your HTTP headers in the sign-message example to use `text/plain` instead of `application/json`.  In PHP, this is done via:
+#### Socket Disconnected
+* This is often a sign of an incompatible version.  Please make sure you are using a build correct for your system (e.g. 1.9, 2.0)
+
+#### Other Errors
+* Error: `typeerror: _qz.tools.hash is not a function` 
+   * Cause: Make sure the page is being rendered with UTF-8 `<meta charset='utf-8'>`.
+* Error: `WebSocket connection to 'wss://localhost:8181/' failed: Error in connection establishment: net::ERR_CONNECTION_CLOSED`
+   * Cause:  Java 9 (Beta) is known to cause this error.  Please downgraded to a supported [Java version](#java-versions).
+
+#### Invalid JSON
+* If the browser console says `Invalid JSON`, try changing your HTTP headers in the sign-message example to use `text/plain` instead of `application/json`.  In PHP, this is done via:
 
    ```diff
    - header('Content-Type: application/json');
