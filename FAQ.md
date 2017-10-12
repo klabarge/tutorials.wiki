@@ -4,22 +4,37 @@
 
 ***
 
-1. General Questions
+#### General Questions
+* Licensing:
    * [How does the certificate licensing work?](#licensing)
    * [How do you suppress print warning dialogues?](#suppressing-warnings)
    * [How much does QZ Tray cost?](#qz-tray-cost)
-   * [Can a new version be installed on top of an old version?](#installing-new-version)
-1. Minimum Requirements
-   * [Java](#java-versions)
-   * [OS](#operating-systems)
-   * [Browser](#web-browsers)
-1. Troubleshooting
-   * [How do I debug QZ Tray?](#debugging-qz-tray)
-   * [Why won't QZ Tray load?](#cannot-launch-software) 
-   * [Why can't I list my printers?](#cannot-list-printers)
-   * [Why is my thermal printer only printing text characters?](#raw-printer-queues)
-   * [How do I debug WebSockets?](#debugging-websockets)
-   * [Why do I receive invalid JSON?](#invalid-json)
+
+* Renewing
+   * [How do I renew the certificate?](certificate-renewal)
+   * [I've updated my certificate but the old certificate is still appearing]
+
+* [Can a new version be installed on top of an old version?](#installing-new-version)
+
+#### Minimum Requirements
+* [Java](#java-versions)
+* [OS](#operating-systems)
+* [Browser](#web-browsers)
+
+#### Troubleshooting
+* [How do I debug QZ Tray?](#debugging-qz-tray)
+* [Why won't QZ Tray load?](#cannot-launch-software) 
+* [Why can't I list my printers?](#cannot-list-printers)
+
+* [Why is my thermal printer only printing text characters?](#raw-printer-queues)
+
+* [How do I debug WebSockets?](#debugging-websockets)
+* [Why do I receive invalid JSON?](#invalid-json)
+
+* [Warning Dialogues:](2.0-signing-messages)
+   * [Client Side Signing](#client-side-signing)
+      * [`key is too short for SigAlg: keylen=99,sha1`](#client-side-signing)
+      * [`ReferenceError: RSAKey is not defined`](#rsakey-is-not-defined)
 
 ***
 
@@ -214,3 +229,16 @@ By default, QZ Tray suppresses verbose websocket information from the console, h
   **Note:** This technique will vary depending on the server-side language being used.
 
 ***
+
+#### Client-side Signing
+
+##### Key is too short
+The console error: `key is too short for SigAlg: keylen=99,sha1` is a result of an incompatible private key with the JavaScript signing library, jsrsasign, used in client-side signing. The private-key.pem downloaded from our website needs to be converted using the below openssl command:
+
+```
+openssl rsa -in private-key.pem -out private-key-updated.pem
+```
+
+##### RSA Key is not defined
+
+The console error: `ReferenceError: RSAKey is not defined` generally indicates that the [jsrsasign-all-min.js URL](https://github.com/kjur/jsrsasign) has changed. We recommend that you download this file to prevent future updates causing issues.
