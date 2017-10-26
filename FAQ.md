@@ -4,30 +4,34 @@
 
 ***
 
-#### General Questions
-* Licensing:
-   * [How does the certificate licensing work?](#licensing)
-   * [How do you suppress print warning dialogues?](#suppressing-warnings)
-   * [How much does QZ Tray cost?](#qz-tray-cost)
-
-* Renewing
-   * [How do I renew the certificate?](certificate-renewal)
-   * [I've updated my certificate but the old certificate is still appearing]
+### General Questions
 
 * [Can a new version be installed on top of an old version?](#installing-new-version)
 
-#### Minimum Requirements
+### Licensing
+
+* [How does the certificate licensing work?](#licensing)
+* [How do you suppress print warning dialogues?](#suppressing-warnings)
+* [How much does QZ Tray cost?](#qz-tray-cost)
+
+### Renewing
+* [How do I renew the certificate?](certificate-renewal)
+* [I've updated my certificate but the old certificate is still appearing](#cached-certificate).
+
+### Minimum Requirements
 * [Java](#java-versions)
 * [OS](#operating-systems)
 * [Browser](#web-browsers)
 
-#### Troubleshooting
+### Troubleshooting
+
+##### Desktop/software
 * [How do I debug QZ Tray?](#debugging-qz-tray)
 * [Why won't QZ Tray load?](#cannot-launch-software) 
 * [Why can't I list my printers?](#cannot-list-printers)
-
 * [Why is my thermal printer only printing text characters?](#raw-printer-queues)
 
+##### Programming/API 
 * [How do I debug WebSockets?](#debugging-websockets)
 * [Why do I receive invalid JSON?](#invalid-json)
 
@@ -40,16 +44,28 @@
 
 ### General
 
+#### Installing New Version
+ * Installation of a new version will succeed even if an older version is present and/or running.
+ * **Note:**  QZ Tray 2.0 is not backwards compatible with QZ tray 1.9.
+
+***
+
 #### Licensing
- * When you [purchase Premium Support](http://buy.qz.io/) you are granted the ability to generate an Intermediate Certificate and a public/private key pair to suppress all warning dialogues.  This certificate has:
 
-  * No client/user limitations
-  * No domain restrictions
+##### Premium Support
 
-    *A single license will suffice for 99% of organizations*
+* When you [purchase Premium Support](http://buy.qz.io/) you are granted the ability to generate an Intermediate Certificate and a public/private key pair to suppress all warning dialogues.  This certificate has:
 
- * The purchase of the premium version also provides technical support for one year.  The Technical Support Team of QZ Industries, LLC will work diligently to help integrate the software into your environment.  All questions are promised to be answered as fast as possible (usually well within a 24-hour period).
+   * No client/user limitations
+   * No domain restrictions
+   * It must be renewed annually (multiple years may be purchased at once)
 
+     *A single license will suffice for 99% of organizations*
+
+* The purchase of the premium version also provides technical support for one year.  The Technical Support Team of QZ Industries, LLC will work diligently to help integrate the software (installers, API, etc.) into your environment.  All questions are promised to be answered as fast as possible (usually well within a 24-hour period).
+
+##### White Labeling
+We also offer a White Labeling option. This allows you to rebrand the software entirely with your company's logo. More information on this option can be found [here](white-labeling).
 
 #### Suppressing Warnings
  * In order to suppress print warning dialogues, all print requests must be signed using the Intermediate Certificate and private key.  An in-depth tutorial explaining how to do this can be [found here](https://qz.io/wiki/2.0-signing-messages).
@@ -57,9 +73,17 @@
 #### QZ Tray Cost
  * QZ Tray is free.  Organizations wishing to print silently are required to purchase a certificate from QZ Industries, LLC or implement their [own root certificate](2.0-Signing-Messages#prerequisites).  Pricing options can be found on QZ's homepage at https://qz.io.
 
-#### Installing New Version
- * Installation of a new version will succeed even if an older version is present and/or running.
- * **Note:**  QZ Tray 2.0 is not backwards compatible with QZ tray 1.9.
+***
+
+### Renewing
+
+#### Cached Certificate
+
+If you have updated the `digital-certificate.txt` per the [renewal steps](certificate-renewal), yet the old certificate is still showing, it is likely that the browser has cached the certificate.
+
+* You may force a reload of the cache by modifying the URL: e.g. `http://foo/bar/digital-certificate.txt?modify_url` 
+
+* Be sure to modify the JavaScript file's URL that contains this code if it is imported in your page
 
 ***
 
@@ -98,6 +122,7 @@
 | Chrome            | Chrome 31 or higher         |
 | Internet Explorer | IE 10 or higher*            |
 | Microsoft Edge    | 20.x or higher*             |
+
 \* Firefox requires a [browser restart for HTTPS](using-qz-tray#firefox-steps)<br>
 \* IE/Edge on domain networks require external DNS access to `localhost.qz.io` due to a [Local Intranet Limitation](https://github.com/qzind/qz-print/issues/39#issue-87042860).
 
