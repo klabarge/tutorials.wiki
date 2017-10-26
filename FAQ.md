@@ -5,11 +5,10 @@
 ***
 
 ### General Questions
-
 * [Can a new version be installed on top of an old version?](#installing-new-version)
+* [What printers are supported by QZ Tray?](#supported-printers)
 
 ### Licensing
-
 * [How does the certificate licensing work?](#licensing)
 * [How do you suppress print warning dialogues?](#suppressing-warnings)
 * [How much does QZ Tray cost?](#qz-tray-cost)
@@ -25,13 +24,13 @@
 
 ### Troubleshooting
 
-##### Desktop/software
+#### Desktop/software
 * [How do I debug QZ Tray?](#debugging-qz-tray)
 * [Why won't QZ Tray load?](#cannot-launch-software) 
 * [Why can't I list my printers?](#cannot-list-printers)
 * [Why is my thermal printer only printing text characters?](#raw-printer-queues)
 
-##### Programming/API 
+#### Programming/API 
 * [How do I debug WebSockets?](#debugging-websockets)
 * [Why do I receive invalid JSON?](#invalid-json)
 
@@ -48,9 +47,13 @@
  * Installation of a new version will succeed even if an older version is present and/or running.
  * **Note:**  QZ Tray 2.0 is not backwards compatible with QZ tray 1.9.
 
+#### Supported Printers
+
+########### TODO ###########
+
 ***
 
-#### Licensing
+### Licensing
 
 ##### Premium Support
 
