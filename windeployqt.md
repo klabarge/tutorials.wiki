@@ -2,6 +2,7 @@
 
 ```cmd
 REM add QT's bin directory to PATH to get access to `windeployqt`
+REM TODO, determine location via https://superuser.com/questions/539666/how-to-get-the-visual-studio-installation-path-in-a-batch-file#answer-992252
 set PATH=%PATH%;C:\Qt\Qt5.10.0\5.10.0\msvc2017_64\bin
 
 REM set home directory for Visual Studio
