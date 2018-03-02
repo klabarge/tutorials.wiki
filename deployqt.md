@@ -1,3 +1,4 @@
+## Windows
 1. Open trax project in Qt and `build`
 
    ```cmd
@@ -13,3 +14,7 @@
    ```
 
 1. The only missing DLL was `ucrtbased.dll`, which I placed in the BIN directory.
+
+## Mac
+
+## Linux
