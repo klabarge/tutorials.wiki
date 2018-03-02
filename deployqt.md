@@ -17,4 +17,8 @@
 
 ## Mac
 
+   ```bash
+   $~: macdeployqt /Users/kyle/build-tray-Desktop_Qt_5_10_0_clang_64bit-Debug/bin/Tray.app
+   ```
+
 ## Linux
