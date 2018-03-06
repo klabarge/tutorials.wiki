@@ -22,3 +22,29 @@
    ```
 
 ## Linux
+
+1. Set `qmake` version to downloaded version
+
+   ### TODO - change this more graceful ###
+
+   ```bash
+   # edit default.conf
+   :~$ sudo vi /usr/lib/x86_64-linux-gnu/qtchooser/default.conf
+
+   # modify the two paths in this file to the bin and lib directories
+   /path/to/Qt5.10.0/5.10.0/gcc_64/bin
+   /path/to/Qt5.10.0/5.10.0/gcc_64/lib
+   ```
+1. Download `linuxdeployqt`
+
+```bash
+# Download
+:~$ wget https://github.com/probonopd/linuxdeployqt/archive/continuous.zip
+# Extract
+:~$ chmod a+x linuxdeployqt-continuous-x86_64.AppImage
+# Run
+:~$ ./linuxdeployqt-continuous-x86_64.AppImage build-tray-Desktop_Qt_5_10_0_GCC_64bit-Debug/bin/Tray
+
+
+./linuxdeployqt-continuous-x86_64.AppImage build-tray-Desktop_Qt_5_10_0_GCC_64bit-Debug/bin/Tray
+
