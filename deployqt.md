@@ -37,14 +37,20 @@
    ```
 1. Download `linuxdeployqt`
 
+   ```bash
+   # Download
+   :~$ wget https://github.com/probonopd/linuxdeployqt/archive/continuous.zip
+   # Extract
+   :~$ chmod a+x linuxdeployqt-continuous-x86_64.AppImage
+   # Run
+   :~$ ./linuxdeployqt-continuous-x86_64.AppImage build-tray-Desktop_Qt_5_10_0_GCC_64bit-Debug/bin/Tray
+
+1. Install sql libraries
+
+Per an upstream bug, all sql plugins are deployed. https://github.com/probonopd/linuxdeployqt/issues/235
+
+###TODO
+
 ```bash
-# Download
-:~$ wget https://github.com/probonopd/linuxdeployqt/archive/continuous.zip
-# Extract
-:~$ chmod a+x linuxdeployqt-continuous-x86_64.AppImage
-# Run
-:~$ ./linuxdeployqt-continuous-x86_64.AppImage build-tray-Desktop_Qt_5_10_0_GCC_64bit-Debug/bin/Tray
-
-
-./linuxdeployqt-continuous-x86_64.AppImage build-tray-Desktop_Qt_5_10_0_GCC_64bit-Debug/bin/Tray
-
+:~$
+```
