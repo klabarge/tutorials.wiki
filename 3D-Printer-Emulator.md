@@ -67,6 +67,15 @@ http://linuxaleph.blogspot.com/2017/03/3d-printing-software-cura-slic3r.html
    `simutron` relies on a project `simavr`
 
    ```bash
+   git clone https://github.com/buserror/simavr.git
+   cd simavr
+   git checkout tags/v1.4
+   ```
+
+
+   ```bash
    # download verison 1.4 of simavr
    wget https://github.com/buserror/simavr/archive/v1.4.tar.gz
+   # make build
+   make build-simavr
    ```
