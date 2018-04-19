@@ -61,3 +61,12 @@ http://linuxaleph.blogspot.com/2017/03/3d-printing-software-cura-slic3r.html
    # extract
    tar -xvzf simutron-1.0.1-SR1-Linux-x86_64.tar.gz
    ```
+
+1. Build
+
+   `simutron` relies on a project `simavr`
+
+   ```bash
+   # download verison 1.4 of simavr
+   wget https://github.com/buserror/simavr/archive/v1.4.tar.gz
+   ```
