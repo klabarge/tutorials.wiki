@@ -2,6 +2,9 @@
 
 Install a virtual reprap 3D printer running Marlin
 
+http://linuxaleph.blogspot.com/2017/03/3d-printing-software-cura-slic3r.html
+
+
 ### Linux
 
 ### simreprap
