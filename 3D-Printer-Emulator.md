@@ -11,7 +11,7 @@ Install a virtual reprap 3D printer running Marlin
    ```bash
    sudo apt-get install libdevil-dev libtool-bin libtool libfontconfig1-dev clang libelf-dev freeglut3 freeglut3-dev gcc-avr avr-libc gcc make git
    ```
-1. Clone repository and compile
+1. Clone repository
 
    ```bash
    git clone https://github.com/buserror/simreprap
@@ -34,7 +34,15 @@ Install a virtual reprap 3D printer running Marlin
    sudo apt install python-serial python-wxgtk2.8 python-pyglet python-numpy cython python-libxml2 python-gobject python-dbus python-psutil python-cairosvg
    ```
 
-Clone the stable branch for `Printrun`
+1. Clone the stable branch for `Printrun`
+
    ```bash
    git clone -b stable https://github.com/kliment/Printrun
+   ```
+
+1. Run
+
+   ```bash
+   cd Printrun
+   python pronterface.py
    ```
