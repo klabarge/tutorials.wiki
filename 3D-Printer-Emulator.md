@@ -39,7 +39,16 @@ Install `python-wxgtk2.8`
 Install `wxPython`
 
    ```bash
-   sudo apt-get install python-pip python3-venv
+   sudo apt-get install python-pip python3-venv libgtk-3-dev
    mkdir tmp && cd tmp
    sudo python3 -m venv builder_py
+
+   #You should now be in a virtual Python environment
+   (builder_py) parallels@parallels-vm:~/temp$
+
+   sudo pip install -U pip
+   sudo pip install -U six wheel setuptools
+ 
+   sudo pip wheel -v wxPython-4.0.1.tar.gz  2>&1 | tee build.log
+
    ```
