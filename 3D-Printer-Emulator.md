@@ -49,3 +49,15 @@ http://linuxaleph.blogspot.com/2017/03/3d-printing-software-cura-slic3r.html
    cd Printrun
    python pronterface.py
    ```
+
+### simutron
+
+1. Download and extract
+
+   ```bash
+   # download
+   wget https://sourceforge.net/projects/simutron/files/Simutron-1.0.1/Linux/simutron-1.0.1-SR1-Linux-x86_64.tar.gz
+   
+   # extract
+   tar -xvzf simutron-1.0.1-SR1-Linux-x86_64.tar.gz
+   ```
