@@ -4,14 +4,12 @@ Install a virtual reprap 3D printer running Marlin
 
 ### Linux
 
-sudo apt-get install libdevil-dev libtool-bin libtool clang build-all libelf-dev freeglut3 freeglut-dev gcc-avr avr-libc gcc make git
-
 ### simreprap
 
 1. Install dependencies
 
    ```bash
-   sudo apt-get install libdevil-dev libtool-bin libtool libfontconfig1-dev clang libelf-dev freeglut3 freeglut3-dev gcc-avr avr-libc gcc make
+   sudo apt-get install libdevil-dev libtool-bin libtool libfontconfig1-dev clang libelf-dev freeglut3 freeglut3-dev gcc-avr avr-libc gcc make git
    ```
 1. Clone repository and compile
 
@@ -29,9 +27,19 @@ sudo apt-get install libdevil-dev libtool-bin libtool clang build-all libelf-dev
 
 1. Install Dependencies
 
+Install `python-wxgtk2.8`
+
    ```bash
    sudo add-apt-repository "deb http://us.archive.ubuntu.com/ubuntu/ trusty universe"
    sudo sh -c 'echo  "Package: python-wxgtk2.8\nPin: release n=trusty\nPin-Priority: 999\n" > /etc/apt/preferences.d/ubuntu-trusty-pin-999'
    sudo apt-get update
    sudo apt-get install python-wxgtk2.8
+   ```
+
+Install `wxPython`
+
+   ```bash
+   sudo apt-get install python-pip python3-venv
+   mkdir tmp && cd tmp
+   sudo python3 -m venv builder_py
    ```
