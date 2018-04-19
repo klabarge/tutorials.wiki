@@ -19,36 +19,22 @@ Install a virtual reprap 3D printer running Marlin
 1. Compile
 
    ```bash
-   cd simreprap/libc3 && make
-   cd ../libfreetype-gl && make
-   cd ../simavr && make
+   cd simreprap/shared/libc3 && make && cd ../libfreetype-gl && make && cd ../simavr && make
    ```
 ### Pronterface
 
-1. Install Dependencies
+1. Install dependencies
 
-Install `python-wxgtk2.8`
 
-   ```bash
-   sudo add-apt-repository "deb http://us.archive.ubuntu.com/ubuntu/ trusty universe"
-   sudo sh -c 'echo  "Package: python-wxgtk2.8\nPin: release n=trusty\nPin-Priority: 999\n" > /etc/apt/preferences.d/ubuntu-trusty-pin-999'
-   sudo apt-get update
-   sudo apt-get install python-wxgtk2.8
+   `python-wxgtk2.8` is required and is not available in the Ubuntu 16.0.4 repositories.
+
+   ```
+   sudo add-apt-repository ppa:nilarimogard/webupd8
+   sudo apt update
+   sudo apt install python-serial python-wxgtk2.8 python-pyglet python-numpy cython python-libxml2 python-gobject python-dbus python-psutil python-cairosvg
    ```
 
-Install `wxPython`
-
+Clone the stable branch for `Printrun`
    ```bash
-   sudo apt-get install python-pip python3-venv libgtk-3-dev
-   mkdir tmp && cd tmp
-   sudo python3 -m venv builder_py
-
-   #You should now be in a virtual Python environment
-   (builder_py) parallels@parallels-vm:~/temp$
-
-   sudo pip install -U pip
-   sudo pip install -U six wheel setuptools
- 
-   sudo pip wheel -v wxPython-4.0.1.tar.gz  2>&1 | tee build.log
-
+   git clone -b stable https://github.com/kliment/Printrun
    ```
