@@ -34,6 +34,14 @@ http://linuxaleph.blogspot.com/2017/03/3d-printing-software-cura-slic3r.html
    cd /simreprap/obj-x86_64-linux-gnu
    ./reprap.elf
    ```
+
+######### TODO ##########
+
+We are having issues getting simreprap to run. Below is the error
+
+![image](https://user-images.githubusercontent.com/12505463/39031391-d80a1af4-4435-11e8-9480-6195a59b195b.png)
+
+
 ### Pronterface
 
 1. Install dependencies
@@ -59,6 +67,23 @@ http://linuxaleph.blogspot.com/2017/03/3d-printing-software-cura-slic3r.html
    python pronterface.py
    ```
 
+### simavr
+
+
+1. Build
+
+`simavr`
+
+   ```bash
+   git clone https://github.com/buserror/simavr.git
+   cd simavr
+   git checkout tags/v1.4
+   ```
+1. Run
+
+######### TODO ########
+We need to add steps for running and opening a virtual com port
+
 ### simutron
 
 ######### TODO #########
@@ -74,22 +99,4 @@ http://linuxaleph.blogspot.com/2017/03/3d-printing-software-cura-slic3r.html
    
    # extract
    tar -xvzf simutron-1.0.1-SR1-Linux-x86_64.tar.gz
-   ```
-
-1. Build
-
-   `simutron` relies on a project `simavr`
-
-   ```bash
-   git clone https://github.com/buserror/simavr.git
-   cd simavr
-   git checkout tags/v1.4
-   ```
-
-
-   ```bash
-   # download verison 1.4 of simavr
-   wget https://github.com/buserror/simavr/archive/v1.4.tar.gz
-   # make build
-   make build-simavr
    ```
