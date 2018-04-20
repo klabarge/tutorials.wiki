@@ -72,7 +72,7 @@ We are having issues getting simreprap to run. Below is the error
 
 1. Build
 
-`simavr`
+   `simavr`
 
    ```bash
    git clone https://github.com/buserror/simavr.git
@@ -81,8 +81,8 @@ We are having issues getting simreprap to run. Below is the error
    ```
 1. Run
 
-######### TODO ########
-We need to add steps for running and opening a virtual com port
+   ######### TODO ########
+   We need to add steps for running and opening a virtual com port
 
 ### simutron
 
