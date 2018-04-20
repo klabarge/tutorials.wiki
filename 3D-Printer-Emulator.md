@@ -23,23 +23,15 @@ http://linuxaleph.blogspot.com/2017/03/3d-printing-software-cura-slic3r.html
 1. Compile
 
    ```bash
-   cd simreprap/shared/libc3 && make && cd ../libfreetype-gl && make && cd ../simavr && make
    cd simreprap
-   sudo make clean all
+   make -I shared/libc3/
    ```
 
 1. Run
 
    ```bash
-   cd /simreprap/obj-x86_64-linux-gnu
-   ./reprap.elf
+   obj-x86_64-linux-gnu/reprap.elf
    ```
-
-######### TODO ##########
-
-We are having issues getting simreprap to run. Below is the error
-
-![image](https://user-images.githubusercontent.com/12505463/39031391-d80a1af4-4435-11e8-9480-6195a59b195b.png)
 
 
 ### Pronterface
