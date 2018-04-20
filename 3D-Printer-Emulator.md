@@ -12,7 +12,8 @@ http://linuxaleph.blogspot.com/2017/03/3d-printing-software-cura-slic3r.html
 1. Install dependencies
 
    ```bash
-   sudo apt-get install libdevil-dev libtool-bin libtool libfontconfig1-dev clang libelf-dev freeglut3 freeglut3-dev gcc-avr avr-libc gcc make git
+   sudo apt-get install libdevil-dev libtool-bin libtool libfontconfig1-dev clang libelf-dev freeglut3 freeglut3-dev gcc-avr avr-libc gcc make git libcairo2-dev
+
    ```
 1. Clone repository
 
@@ -53,6 +54,9 @@ http://linuxaleph.blogspot.com/2017/03/3d-printing-software-cura-slic3r.html
    ```
 
 ### simutron
+
+######### TODO #########
+######### DDOES NOT WORK #########
 
 1. Download and extract
 
