@@ -26,7 +26,13 @@ http://linuxaleph.blogspot.com/2017/03/3d-printing-software-cura-slic3r.html
    cd simreprap/shared/libc3 && make && cd ../libfreetype-gl && make && cd ../simavr && make
    cd simreprap
    sudo make clean all
-   cd obj-x86_64-linux-gnu/
+   ```
+
+1. Run
+
+   ```bash
+   cd /simreprap/obj-x86_64-linux-gnu
+   ./reprap.elf
    ```
 ### Pronterface
 
@@ -56,7 +62,9 @@ http://linuxaleph.blogspot.com/2017/03/3d-printing-software-cura-slic3r.html
 ### simutron
 
 ######### TODO #########
-######### DDOES NOT WORK #########
+######### DOES NOT WORK #########
+
+ simutron is not required. It only provides a GUI around `simavr`
 
 1. Download and extract
 
