@@ -23,11 +23,13 @@ http://linuxaleph.blogspot.com/2017/03/3d-printing-software-cura-slic3r.html
 
    ```bash
    cd simreprap/shared/libc3 && make && cd ../libfreetype-gl && make && cd ../simavr && make
+   cd simreprap
+   sudo make clean all
+   cd obj-x86_64-linux-gnu/
    ```
 ### Pronterface
 
 1. Install dependencies
-
 
    `python-wxgtk2.8` is required and is not available in the Ubuntu 16.0.4 repositories.
 
