@@ -21,18 +21,15 @@ http://linuxaleph.blogspot.com/2017/03/3d-printing-software-cura-slic3r.html
    git clone https://github.com/buserror/simreprap
    ```
 1. Compile
-
    ```bash
    cd simreprap
    make -I shared/libc3/
    ```
 
 1. Run
-
    ```bash
    obj-x86_64-linux-gnu/reprap.elf
    ```
-
 
 ### Pronterface
 
@@ -57,6 +54,55 @@ http://linuxaleph.blogspot.com/2017/03/3d-printing-software-cura-slic3r.html
    ```bash
    cd Printrun
    python pronterface.py
+   ```
+
+### tty0tty
+
+This project will setup virtual COM ports, which is what 3D printers communicate through.
+
+1. Download
+   ```bash
+   git clone https://github.com/freemed/tty0tty
+   ```
+
+1. Build
+
+   ```bash
+   # build
+   cd tty0tty-1.2/module
+   make
+
+   # Copy the new kernel module into the kernel modules directory
+   sudo cp tty0tty.ko /lib/modules/$(uname -r)/kernel/drivers/misc/
+
+   # Load the module
+   sudo depmod
+   sudo modprobe tty0tty
+   ```
+
+1. Test / set permissions
+   You should see new serial ports in `/dev/ (ls /dev/tnt*)` Give appropriate permissions to the new serial ports
+
+   ```bash
+   # list new COM ports
+   ls /dev/tnt*
+   ```
+   ![image](https://user-images.githubusercontent.com/12505463/39161382-6e66bcfe-473e-11e8-98ff-338e74828177.png)
+
+   ```bash
+   # setup permissions
+   sudo chmod 666 /dev/tnt*
+   ```
+   You can now access the serial ports as /dev/tnt0 (1,2,3,4 etc) Note that the consecutive ports are interconnected. For example, /dev/tnt0 and /dev/tnt1 are connected as if using a direct cable.
+
+1. Make `tty0tty` persistent
+
+   ```bash
+   # edit modules
+   sudo vi /etc/modules
+
+   # add this line
+   tty0tty
    ```
 
 ### simavr
