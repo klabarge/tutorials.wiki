@@ -104,6 +104,22 @@ This project will setup virtual COM ports, which is what 3D printers communicate
    # add this line
    tty0tty
    ```
+### picocom
+
+Install picocom to see traffic over COM port
+
+1. Install 
+   ```bash
+   sudo apt-get install picocom
+   ```
+
+1. Use
+
+```bash
+picocom /dev/tnt0
+```
+
+
 
 ### simavr
 
