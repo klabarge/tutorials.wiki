@@ -2,7 +2,7 @@
 
 | Type | Format | Chunk Size | Memory Peak | Time |
 |------|--------|------------|--------------|-----|
-| `raw` | `plain` | NONE    | 283MB | >1s |
+| `raw` | `plain` | NONE    | 283MB | <1s |
 | `raw` | `plain` | 100,000 | 116MB | 5s |
 | `raw` | `plain` | 500,000 | 158MB | 2.5s|
 | `raw` | `plain` | 200,000 | 144MB | 3.5s |
