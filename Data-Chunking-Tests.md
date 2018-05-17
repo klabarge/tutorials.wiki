@@ -14,9 +14,13 @@
 
 **macOS**
 
-| Type  | Format |  Memory Peak |
-|-------|--------|---------------|
-| `raw` | `file` |   |
+| Type | Format | Chunk Size | Memory Start |Memory Peak | Time |
+|------|--------|------------|--------------|------------|------|
+| `raw` | `plain` | NONE      |  273MB       |            | <1s  |
+| `raw` | `plain` | 50,000    |  273MB       | 306MB      | 6.5s |
+| `raw` | `plain` | 100,000   |  273MB       | 309MB      | 3.5s |
+| `raw` | `plain` | 500,000   |  270MB       | 431MB      | 2.3s |
+| `raw` | `plain` | 25,000    |  270MB       | 308MB      | 10s  |
 
 **Linux**
 
