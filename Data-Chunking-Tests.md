@@ -26,6 +26,12 @@
 
 **Linux**
 
-| Type  | Format |  Memory Peak |
-|-------|--------|---------------|
-| `raw` | `file` |   |
+| Type | Format | Chunk Size | Memory Peak | Time |
+|------|--------|------------|-------------|------|
+| `raw` | `plain` | NONE     | 355MB      | <1s   |
+| `raw` | `plain` | 50,000   | 298MB      | 9s    |
+| `raw` | `plain` | 100,000  | 306MB      | 6s    |
+| `raw` | `plain` | 500,000  | 307MB      | 2.8s  |
+| `raw` | `plain` | 25,000   | 309MB      | 17s   |
+
+* Memory start of 286MB
