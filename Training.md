@@ -9,11 +9,11 @@
 
     * [X] home / dropdown menu on qz.io
     * [X] h1, h2, h3
-    * [ ] numbering
-    * [ ] tables
-    * [ ] emoji
-    * [ ] `code blocks`
-    * [ ] Bug tracker image hack
+    * [x] numbering
+    * [x] tables
+    * [x] emoji
+    * [x] `code blocks`
+    * [x] Bug tracker image hack
 
 ### test
 
