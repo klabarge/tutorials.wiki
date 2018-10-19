@@ -29,4 +29,8 @@
 ### QZ Tray overview
 
 * [ ] Download, install, `sample.html`
-* [ ] `sample.html` overview 
+* [ ] `sample.html` overview
+
+
+1. Downloaded `ant`
+1. Placed on `C:` drive
