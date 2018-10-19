@@ -7,8 +7,8 @@
 
 1.  Wiki / Markdown
 
-    * [ ] home / dropdown menu on qz.io
-    * [ ] h1, h2, h3
+    * [X] home / dropdown menu on qz.io
+    * [X] h1, h2, h3
     * [ ] numbering
     * [ ] tables
     * [ ] emoji
