@@ -1,13 +1,13 @@
 Testing from: https://github.com/tresf/tray/releases/tag/v2.0.8-RC2
 
 #### Installer test case
-1. Installing Firefox
-1. Installing QZ Tray
-1. Restarting Firefox
+1. Install Firefox
+1. Install QZ Tray
+1. Restart Firefox
 
 #### macOS `policies.json` test
 
-* Test 1 🚫 
+* Test 1 🚫 (baseline, expected to fail)
 
    I grabbed the `BlockAboutConfig` code snippet from the [`policies.json` documentation](https://github.com/mozilla/policy-templates/blob/master/README.md#blockaboutconfig) and pasted it to the bottom of the `policies.json` file. After a restart, this caused Firefox + QZ Tray to break over HTTPS.
 
@@ -65,7 +65,7 @@ Testing from: https://github.com/tresf/tray/releases/tag/v2.0.8-RC2
    Uninstall of QZ Tray complete.
    ```
 
-* Test 4 🚫
+* Test 4 🚫 (invalid `json`, expected to fail)
 
    I made the `policies.json` file the below.
 
@@ -87,13 +87,36 @@ Testing from: https://github.com/tresf/tray/releases/tag/v2.0.8-RC2
      }
    }
    ```
+* Test 5 ✅ 
+
+   I made the `policies.json` file the below.
+
+   ```json
+   {
+     "policies": {
+       "BlockAboutConfig": true
+     }
+   }
+   ```
+
+   When I reinstall QZ Tray, the `policies.json` file is properly updated.
+
+   ```json
+   {
+     "policies": {
+       "BlockAboutConfig": true, 
+       "Certificates": {
+         "ImportEnterpriseRoots": true
+       }
+     }
+   }
 
 
 ### Test Results
 
-|             | Old Firefox    | Latest Firefox | Existing `policies.json` | Edit `policies.json`|
+|             | Old Firefox    | Latest Firefox | Existing `policies.json` | uninstall `policies.json`|
 |-------------|----------------|----------------|------------------------|---------------------|
-| macOS       | 61.0.1 ✅      | 63.0 ✅        |[⛔️](#policies.json)   |[⚠️](#policies.json)  |
+| macOS       | 61.0.1 ✅      | 63.0 ✅        |[✅](#policies.json)   |[⚠️](#policies.json)  |
 | Linux       |                |                |                        |                     |
 
 
