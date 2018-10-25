@@ -5,7 +5,7 @@ Testing from: https://github.com/tresf/tray/releases/tag/v2.0.8-RC2
 1. Installing QZ Tray
 1. Restarting Firefox
 
-#### `policies.json` test
+#### macOS `policies.json` test
 
 * Test 1 🚫 
 
@@ -65,11 +65,35 @@ Testing from: https://github.com/tresf/tray/releases/tag/v2.0.8-RC2
    Uninstall of QZ Tray complete.
    ```
 
+* Test 4 🚫
+
+   I made the `policies.json` file the below.
+
+   ```json
+   {
+     "policies": {
+       "BlockAboutConfig": true,
+     }
+   }
+   ```
+   When I reinstall QZ Tray, the `policies.json` file is clobbered; the existing policy is deleted
+
+   ```json
+   {
+     "policies": {
+       "Certificates": {
+         "ImportEnterpriseRoots": true
+       }
+     }
+   }
+   ```
+
+
 ### Test Results
 
-|             | Old Firefox    | Latest Firefox | Delete `policies.json` | Edit `policies.json`|
+|             | Old Firefox    | Latest Firefox | Existing `policies.json` | Edit `policies.json`|
 |-------------|----------------|----------------|------------------------|---------------------|
-| macOS       | 61.0.1 ✅      | 63.0 ✅        |[⚠️](#policies.json)   |[⚠️](#policies.json)  |
+| macOS       | 61.0.1 ✅      | 63.0 ✅        |[⛔️](#policies.json)   |[⚠️](#policies.json)  |
 | Linux       |                |                |                        |                     |
 
 
