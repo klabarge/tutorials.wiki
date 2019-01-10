@@ -11,6 +11,10 @@ The steps will be the same for each platform, however, the way you regenerate th
 1. [Connect to QZ Tray](#connect-to-qz-tray)
 1. [Re-run the certificate generation](#remove-localhost-bindings)
 1. [Move certificates/files to the client](#copy-files-to-client)
+   * [Windows](#windows-1)
+   * [Linux](#linux-1)
+   * [macOS](#macOS-1)
+   * [iOS](#iOS)
 1. [Install `root-ca.crt` on the client](#certificate-installation)
 1. [Verify secure connection](#verify-secure-connection)
 
@@ -71,7 +75,7 @@ For secure websockets support (HTTPS), QZ Tray generates a certificate for `loca
    sudo qz-tray-1.9.x.run -- -y "foo.bar"
    ```
 
-   #### Mac
+   #### macOS
    ```bash
    # Regenerate the certificate
    sudo /Applications/QZ\ Tray.app/auth/apple-keygen.sh install "foo.bar"
@@ -121,13 +125,23 @@ Certificate installation varies between browsers and platforms.  Distributing a 
      certutil -d sql:$HOME/.pki/nssdb -A -t TC -n  "QZ Industries, LLC" -i /path/to/root-ca.crt
      ```
 
-   #### Mac
+   #### macOS
    * Double click `root-ca.crt`
    * Choose System, Add
 
      ![image](https://cloud.githubusercontent.com/assets/12505463/13585469/f727f34c-e489-11e5-8342-6d9e6ae71996.png)
 
    * From KeyChain set certificate to "Always Trust".
+
+   #### iOS
+    
+   Self signed certificates can be installed on iOS to allow HTTPS traffic.
+
+   * Host `root-ca.crt` somewhere so you can download it from the web (e.g. temporarily on a webpage, Google drive, etc.)
+
+   * Use Safari to download the `root-ca.crt`. Safari will automatically prompt the installation of the certificate. Chrome and other browsers will not. 
+
+   * Once the installation completes, a setting needs to be enabled to allow SSL trust. Go to Settings > General > About > Certificate Trust Settings. Hit the toggle to enable full trust for root certificates. 
 
 1.  Import Firefox certificates
 Firefox does not allow self-signed certificates to be imported directly, instead a manual import process is needed.
