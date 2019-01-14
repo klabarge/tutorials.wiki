@@ -9,13 +9,13 @@ The steps will be the same for each platform, however, the way you regenerate th
 
 1. [Install QZ Tray](#install-qz-tray)
 1. [Connect to QZ Tray](#connect-to-qz-tray)
-1. [Re-run the certificate generation](#remove-localhost-bindings)
-1. [Move certificates/files to the client](#copy-files-to-client)
+1. [Remove localhost Bindings](#remove-localhost-bindings)
+1. [Copy Files to the Client](#copy-files-to-client)
+1. [Install the new certificate on the client](#certificate-installation)
    * [Windows](#windows-1)
    * [Linux](#linux-1)
    * [macOS](#macOS-1)
    * [iOS](#iOS)
-1. [Install `root-ca.crt` on the client](#certificate-installation)
 1. [Verify secure connection](#verify-secure-connection)
 
 ### Install QZ Tray
@@ -46,6 +46,8 @@ By default, the `deployQZ();` and `qz.websocket.connect();` functions are bound 
 
 That's it! At this point, an HTTP connection can be made from a client to the server running QZ Tray.  The steps below illustrate how to establish an HTTPS connection.
 
+## HTTPS Support
+
 ### Remove Localhost Bindings
 **HTTPS:** The steps provided in this section illustrate how to create a certificate for a secure (HTTPS) connection.  These steps are not needed for connections made via HTTP.
  
@@ -53,11 +55,8 @@ For secure websockets support (HTTPS), QZ Tray generates a certificate for `loca
 
 1. **Optional:** Organizations wishing to use a Trusted CA SSL certificate can do so by [manually shimming](https://github.com/qzind/tray/pull/89#issue-169268163) it into the software.
 
-2. Re-run the certificate generation (`"foo.bar"` is the hostname that QZ Tray will run on)
-
-   > **Note:**  This will re-generate the `qz-tray.properties`, `root-ca.crt` and `qz-tray.jks`
-
-   > **Note:** If you require Firefox HTTPS support, Firefox needs to be installed prior to this step.
+2. Re-run the certificate generation (`"foo.bar"` is the hostname that QZ Tray will run on). If you require Firefox HTTPS support, Firefox needs to be installed prior to this step.
+   * This will re-generate the `qz-tray.properties`, `root-ca.crt` and `qz-tray.jks`
 
    #### Windows
    Open a command prompt **as an administrator** and run the following commands:
@@ -86,10 +85,13 @@ For secure websockets support (HTTPS), QZ Tray generates a certificate for `loca
 4. Restart QZ Tray. ***This must be done every time you regenerate a certificate.***
 
 ### Copy Files to Client
+
+For iOS (iPad, iPhone), skip to
+
 1. Copy `root-ca.crt` from the server's QZ Tray installation directory to the client
    > **Note:** Linux stores this in `/opt/qz-tray/`
 
-1.  Copy the `demo` folder for testing (located in `QZ Tray\demo`) from QZ Tray to the client.
+1. **Optional:** Copy the `demo` folder for testing (located in `QZ Tray\demo`) from QZ Tray to the client.
 
 1. Optionally, if Firefox support is needed, copy the following files from the Firefox installation directory:
    * These may be located in `C:\Program Files (x86)\Mozilla Firefox\`
@@ -98,19 +100,17 @@ For secure websockets support (HTTPS), QZ Tray generates a certificate for `loca
 
    > **Note:** If unsure of the location of these files on your system install QZ Tray on a test system and search for them by name.  They are both created by QZ Tray and can safely be overwritten.
 
-* Now that the files have been moved to the client, the rest of the steps can be completed on the client.*
+* The rest of the steps must be completed on the client
 
 ### Certificate Installation
 
 Certificate installation varies between browsers and platforms.  Distributing a certificate marked for a custom hostname is a manual process which much be done on all workstations requiring HTTPS + QZ Tray.
 
-1. Install `root-ca.crt` into Trusted Root Certificates
-
    #### Windows 
-   * Double click `root-ca.crt`
-   * Click Install Certificate
-   * Local Machine, Next
-   * Choose "Trust Root Certificate Authorities" and hit Next
+   1. Double click `root-ca.crt`
+   1. Click Install Certificate
+   1. Local Machine, Next
+   1. Choose "Trust Root Certificate Authorities" and hit Next
 
      ![image](https://cloud.githubusercontent.com/assets/12505463/11509674/7eb86174-982d-11e5-9519-27ec456cc02c.png)
    * Click Finish.  If successful, the following screen will appear:
@@ -133,7 +133,7 @@ Certificate installation varies between browsers and platforms.  Distributing a 
 
    * From KeyChain set certificate to "Always Trust".
 
-   #### iOS
+   #### iOS (iPad, iPhone)
     
    Self signed certificates can be installed on iOS to allow HTTPS traffic.
 
@@ -141,7 +141,7 @@ Certificate installation varies between browsers and platforms.  Distributing a 
 
    * Use Safari to download the `root-ca.crt`. Safari will automatically prompt the installation of the certificate. Chrome and other browsers will not. 
 
-   * Once the installation completes, a setting needs to be enabled to allow SSL trust. Go to Settings > General > About > Certificate Trust Settings. Hit the toggle to enable full trust for root certificates. 
+   * Once the installation completes, a setting needs to be enabled to allow SSL trust. Go to *Settings > General > About > Certificate Trust Settings*. Hit the toggle to enable full trust for root certificates. 
 
 1.  Import Firefox certificates
 Firefox does not allow self-signed certificates to be imported directly, instead a manual import process is needed.
