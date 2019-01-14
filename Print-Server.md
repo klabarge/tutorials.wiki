@@ -15,7 +15,7 @@ The steps will be the same for each platform, however, the way you regenerate th
    * [Windows](#windows-1)
    * [Linux](#linux-1)
    * [macOS](#macOS-1)
-   * [iOS](#iOS)
+   * [iOS (iPad, iPhone)](#ios-ipad-iphone)
 1. [Verify secure connection](#verify-secure-connection)
 
 ### Install QZ Tray
@@ -86,7 +86,7 @@ For secure websockets support (HTTPS), QZ Tray generates a certificate for `loca
 
 ### Copy Files to Client
 
-For iOS (iPad, iPhone), skip to
+1. For iOS (iPad, iPhone), skip to the [iOS section below](#ios-ipad-iphone)
 
 1. Copy `root-ca.crt` from the server's QZ Tray installation directory to the client
    > **Note:** Linux stores this in `/opt/qz-tray/`
@@ -100,7 +100,7 @@ For iOS (iPad, iPhone), skip to
 
    > **Note:** If unsure of the location of these files on your system install QZ Tray on a test system and search for them by name.  They are both created by QZ Tray and can safely be overwritten.
 
-* The rest of the steps must be completed on the client
+The rest of the steps must be completed on the client
 
 ### Certificate Installation
 
@@ -112,47 +112,50 @@ Certificate installation varies between browsers and platforms.  Distributing a 
    1. Local Machine, Next
    1. Choose "Trust Root Certificate Authorities" and hit Next
 
-     ![image](https://cloud.githubusercontent.com/assets/12505463/11509674/7eb86174-982d-11e5-9519-27ec456cc02c.png)
-   * Click Finish.  If successful, the following screen will appear:
+      ![image](https://cloud.githubusercontent.com/assets/12505463/11509674/7eb86174-982d-11e5-9519-27ec456cc02c.png)
+  
+   1. Click Finish.  If successful, the following screen will appear:
 
-     ![image](https://cloud.githubusercontent.com/assets/12505463/11509765/0ef39b78-982e-11e5-9f68-39425a1624b0.png)
+      ![image](https://cloud.githubusercontent.com/assets/12505463/11509765/0ef39b78-982e-11e5-9f68-39425a1624b0.png)
 
    #### Linux
 
-   * Run the following command to install the certificate
+   1. Run the following command to install the certificate
 
-     ```bash
-     certutil -d sql:$HOME/.pki/nssdb -A -t TC -n  "QZ Industries, LLC" -i /path/to/root-ca.crt
-     ```
+      ```bash
+      certutil -d sql:$HOME/.pki/nssdb -A -t TC -n  "QZ Industries, LLC" -i /path/to/root-ca.crt
+      ```
 
    #### macOS
-   * Double click `root-ca.crt`
-   * Choose System, Add
+   1. Double click `root-ca.crt`
+   1. Choose System, Add
 
-     ![image](https://cloud.githubusercontent.com/assets/12505463/13585469/f727f34c-e489-11e5-8342-6d9e6ae71996.png)
+      ![image](https://cloud.githubusercontent.com/assets/12505463/13585469/f727f34c-e489-11e5-8342-6d9e6ae71996.png)
 
-   * From KeyChain set certificate to "Always Trust".
+   1. From KeyChain set certificate to "Always Trust"
 
    #### iOS (iPad, iPhone)
     
-   Self signed certificates can be installed on iOS to allow HTTPS traffic.
+   1. Host `root-ca.crt` somewhere so you can download it from the web (e.g. temporarily on a webpage, Google drive, etc.)
 
-   * Host `root-ca.crt` somewhere so you can download it from the web (e.g. temporarily on a webpage, Google drive, etc.)
+   1. Use Safari to download the `root-ca.crt`. Safari will automatically prompt the installation of the certificate. Chrome and other browsers will not.
 
-   * Use Safari to download the `root-ca.crt`. Safari will automatically prompt the installation of the certificate. Chrome and other browsers will not. 
+   1. Next, go to **Settings > General > About > Certificate Trust Settings**
 
-   * Once the installation completes, a setting needs to be enabled to allow SSL trust. Go to *Settings > General > About > Certificate Trust Settings*. Hit the toggle to enable full trust for root certificates. 
+   1. Then, hit the toggle to enable full trust for root certificates
 
-1.  Import Firefox certificates
+### Import Firefox certificates
+
 Firefox does not allow self-signed certificates to be imported directly, instead a manual import process is needed.
 
-    * Overlay the existing Firefox files with the ones transferred over from the server.
+   1. Overlay the existing Firefox files with the ones transferred over from the server.
+
       ```
       defaults/pref/firefox-prefs.js
       firefox-config.cfg
       ```
 
-    * Again, these may be located in `C:\Program Files (x86)\Mozilla Firefox\`
+   1. Again, these may be located in `C:\Program Files (x86)\Mozilla Firefox\`
 
 ### Verify Secure Connection
 
