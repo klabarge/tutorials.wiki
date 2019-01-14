@@ -16,6 +16,7 @@ The steps will be the same for each platform, however, the way you regenerate th
    * [Linux](#linux-1)
    * [macOS](#macOS-1)
    * [iOS (iPad, iPhone)](#ios-ipad-iphone)
+1. [Import Firefox Certificates](#import-firefox-certificates)
 1. [Verify secure connection](#verify-secure-connection)
 
 ### Install QZ Tray
@@ -138,11 +139,17 @@ Certificate installation varies between browsers and platforms.  Distributing a 
     
    1. Host `root-ca.crt` somewhere so you can download it from the web (e.g. temporarily on a webpage, Google drive, etc.)
 
-   1. Use Safari to download the `root-ca.crt`. Safari will automatically prompt the installation of the certificate. Chrome and other browsers will not.
+   1. Use Safari to download the `root-ca.crt`. Safari will automatically prompt the installation of the certificate. Chrome and other browsers will not. When Prompted, select "Allow"
 
-   1. Next, go to **Settings > General > About > Certificate Trust Settings**
+      ![image](https://user-images.githubusercontent.com/12505463/51137124-21f6b000-180c-11e9-9d94-0d931c36c089.png)
 
-   1. Then, hit the toggle to enable full trust for root certificates
+   1. The profile installer screen should automatically appear. Select "Install"
+
+      ![image](https://user-images.githubusercontent.com/12505463/51137472-ad704100-180c-11e9-9ad3-2b87f4ed16a3.png)
+
+   1. Next, go to **Settings > General > About > Certificate Trust Settings**. The newly installed certificate should appear. Toggle to enable full trust for root certificates
+
+      ![image](https://user-images.githubusercontent.com/12505463/51137680-1ce63080-180d-11e9-90c6-f9e186d3b5c6.png)
 
 ### Import Firefox certificates
 
