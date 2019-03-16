@@ -8,7 +8,6 @@
 
 ### List for Printers
 
-List to printers:
    ```js
    // specific printer
    qz.printers.startListening("Zebra");
@@ -21,6 +20,7 @@ List to printers:
    ```js
    qz.printers.getStatus();
 
+   //
    qz.printers.setPrinterCallbacks(function(streamEvent) {
         console.log(streamEvent.message, streamEvent.severity);
     });
@@ -31,3 +31,25 @@ List to printers:
    ```js
    qz.printers.stopListening();
    ```
+
+### Full example
+
+   ```js
+   function getPrintersStatus () {
+      // get the printer, and pass it into the next function
+      qz.printers.find("Printer Name").then(function(printer) {
+         // listen to the printer
+         qz.printers.startListening(printer).then(function(){
+            // get the status
+            qz.printers.getStatus().then(function() {
+               //console.log the message
+               qz.printers.setPrinterCallbacks(function(streamEvent) {
+                  console.log(streamEvent.message, streamEvent.severity);
+               });
+            });
+        });
+      }).catch(function(e) { console.error(e); });
+   };
+   ```
+
+![image](https://user-images.githubusercontent.com/12505463/54481694-5f78b900-480e-11e9-8b1f-400b2601aba0.png)
