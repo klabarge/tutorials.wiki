@@ -1,5 +1,5 @@
-* [FAQ](faq)
-* QZ Tray
+
+* QZ Wiki's
   * 2.0 Code Examples
     * [2.0 Getting Started](2.0-getting-started)
     * [2.0 Signing Messages](2.0-signing-messages)
@@ -9,28 +9,5 @@
     * [2.0 Serial Communication](2.0-serial-communication)
     * [2.0 USB Communication](2.0-usb-communication)
     * [2.0 Override RSVP](2.0-override-rsvp)
-  * 1.9 Code Examples
-    * [1.9 Getting Started](1.9-getting-started)
-    * [1.9 Signing Messages](1.9-signing-messages)
-    * [1.9 QuickStart](1.9-quick-start)
-    * [1.9 PostScript Printing](1.9-postscript-printing)
-    * [1.9 Raw Printing](1.9-raw-printing)
-    * [1.9 Removing Applet Fallback](1.9-removing-applet-fallback)
-    * [1.9 Serial Communication](1.9-serial-communication)
-  * [Using QZ Tray](using-qz-tray)
-  * [Generate Certificate](generate-certificate)
-  * [Certificate Renewal](certificate-renewal)
-  * [Print Server Deployment](print-server)
-  * [Unattended Deployment](deployment)
-* QZ Print
-  * [1.9 Getting Started](1.9-getting-started)
-  * [1.8 QuickStart](1.8-quickstart)
-  * [1.8 Import Certificate](1.8-import-certificate)
-* Configure Raw Printer
-  * [Windows](setting-up-a-raw-printer-in-windows)
-  * [Ubuntu Linux](setting-up-a-raw-printer-in-ubuntu-linux)
-  * [OSX](setting-up-a-raw-printer-in-osx)
-* Compiling
-  * [Install Dependencies](install-dependencies)
-  * [Compile (QZ Tray)](compiling)
-  * [1.8 Compile (QZ Print)](1.8-compile)
+* Misc. Documentation
+* Test Results
