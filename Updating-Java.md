@@ -67,34 +67,27 @@ Learn the recommended way to install, remove, or upgrade Java
 1. Download and install Java
 
  #### Using the Terminal
- If running Ubuntu or Linux Mint, Oracle Java 8 can be installed via the command line by adding a repository from the [WEB UPD8 team](http://www.webupd8.org/2012/09/install-oracle-java-8-in-ubuntu-via-ppa.html)
+ AdoptOpenJDK has a PPA for Debian, Rhel, and OpenSUSE flavors of Linux. Below are instructions for Ubuntu. AdoptOpenJDK's documentation for other flavors [can be found here](https://medium.com/adoptopenjdk/adoptopenjdk-rpm-and-deb-files-7003ba38144e)
 
- * Add the repository
+ ##### Ubuntu
+ * Import AdoptOpenJDK's GPG Key
    ```
-   sudo add-apt-repository ppa:webupd8team/java`
+   wget -qO - https://adoptopenjdk.jfrog.io/adoptopenjdk/api/gpg/key/public | sudo apt-key add -
+   ```
+ * Add the PPA
+   ```
+   sudo add-apt-repository --yes https://adoptopenjdk.jfrog.io/adoptopenjdk/deb/
    ```
  * Update the package manager
    ```
    sudo apt-get update
    ```
- * Install Oracle Java 8
+ * Install AdoptOpenJDK11
    ```
-   sudo apt-get install oracle-java8-installer
-   ```
-
- #### Installing from Oracle
-
- * Download the Java [offline installer here](https://java.com/en/download/manual.jsp)
-
- * Move the tarball to the directory you want to install Java, then move to that directory
-   ```
-   sudo cp jre-8u91-linux-x64.tar.gz /usr/bin/java && cd /usr/bin/java
+   sudo apt-get install adoptopenjdk-11-hotspot
    ```
 
- * Unpack the tarball and install java
-   ``` 
-   tar zxvf jre-8u91-linux-x64.tar.gz
-   ```
+ #### Manually Install
 
 1. Verify the Java Version
 
@@ -110,7 +103,7 @@ Learn the recommended way to install, remove, or upgrade Java
    sudo update-alternatives --config java
    ```
 
-   ![image](https://cloud.githubusercontent.com/assets/12505463/16173422/53bde5e0-356f-11e6-8235-0122a7371b87.png)
+   ![image](https://user-images.githubusercontent.com/12505463/58195690-8a600d00-7c96-11e9-825c-b6c2b21aecba.png)
 
 1. Launch QZ Tray
 
