@@ -67,7 +67,10 @@ Learn the recommended way to install, remove, or upgrade Java
 1. Download and install Java
 
  #### Using the Terminal
- AdoptOpenJDK has a PPA for Debian, Rhel, and OpenSUSE flavors of Linux. Below are instructions for Ubuntu. AdoptOpenJDK's documentation for other flavors [can be found here](https://medium.com/adoptopenjdk/adoptopenjdk-rpm-and-deb-files-7003ba38144e)
+ 
+ AdoptOpenJDK has a PPA for Debian, Rhel, and OpenSUSE flavors of Linux. Below are instructions for Ubuntu. AdoptOpenJDK's documentation for other flavors [can be found here](https://medium.com/adoptopenjdk/adoptopenjdk-rpm-and-deb-files-7003ba38144e).
+
+ Alternatively, you may download and install AdoptOpenJDK11 [directly from AdoptOpenJDK.net](https://adoptopenjdk.net/releases.html)
 
  ##### Ubuntu
  * Import AdoptOpenJDK's GPG Key
@@ -86,10 +89,6 @@ Learn the recommended way to install, remove, or upgrade Java
    ```
    sudo apt-get install adoptopenjdk-11-hotspot
    ```
-
- #### Manually Install
-
-1. Verify the Java Version
 
  * On the command line
 
