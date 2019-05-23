@@ -1,102 +1,116 @@
 ### Compatibility
-* :white_check_mark: 2.0 | :white_check_mark: 1.9 | [...](Roadmap)
+* :white_check_mark: 2.0 |:white_check_mark: 2.0 | :white_check_mark: 1.9 | [...](Roadmap)
 
 ### Objective
 Learn the recommended way to install, remove, or upgrade Java
 
+### Background
+Oracle [drastically changed their licensing model](https://blogs.oracle.com/java-platform-group/extension-of-oracle-java-se-8-public-updates-and-java-web-start-support) and has stopped providing public updates for Java. The last free Oracle Java update was January 2019.
+
+Because of this change, we have switched all development and testing to [AdoptOpenJDK](https://adoptopenjdk.net/).
+
+* AdoptOpenJDK 11 64-bit with the Hotspot JVM is our recommended version of Java for all platforms.
+
 ### Steps
 
 1. [Windows](#windows)
-1. [Mac OS X](#mac-os-x)
+1. [macOS](#macos)
 1. [Linux](#linux)
 
 ### Windows
 
 1. Make sure QZ Tray and other Java dependent software are closed out of
- * The easiest way to close out of QZ Tray is to go to the System Tray > QZ Tray > Exit
- * Check Windows Task Manager for other Java programs
-1. **Optional:** Uninstall all Java versions
- * If you do not require a specific version of Java for another program, it is highly recommended to uninstall all versions currently installed prior to updating
- * To uninstall, go to Control Panel > Programs  > Programs and Features
-1. Download the Java [offline installer here](https://java.com/en/download/manual.jsp)
- * If on a 64-bit operating system, you may have both 32-bit and 64-bit Java versions installed.  If this is the case, make sure to download and install both versions
- * You can check for 32-bit installations by verifying if there is a Java folder in `C:\Program Files (x86)`
-1. Run the installer(s) and follow the prompts on the screen
- * The installer will look similar to `jre-8u91-windows-x64.exe`
- * If you did not follow step 2, you may be prompted to uninstall out-of-date versions of Java.  If you are certain you do not need the older versions, it is recommended to uninstall.
+   * The easiest way to close out of QZ Tray is to go to the System Tray > QZ Tray > Exit
+   * Check Windows Task Manager for other Java programs
 
-   ![image](https://cloud.githubusercontent.com/assets/12505463/16134743/fc7a0756-33ec-11e6-8fec-0d82098df0cc.png)
+1. **Optional:** Uninstall all Java versions
+   * If you do not require a specific version of Java for another program, it is highly recommended to uninstall all versions currently installed prior to updating
+   * To uninstall, go to Control Panel > Programs  > Programs and Features
+
+1. Download AdoptOpenJDK 11 64-bit (HotSpot JVM) [from adoptopenjdk.net](https://adoptopenjdk.net/?variant=openjdk11&jvmVariant=hotspot)
+
+1. Run the installer (e.g. `OpenJDK11U-jre_x64_windows_hotspot_11.0.3_7.msi`)
+   * When asked to select features, you will need to select the Javasoft (Oracle) registry keys for using any version prior to QZ Tray 2.0.10 
+
+      ![image](https://user-images.githubusercontent.com/12505463/58216302-1fc9c400-7ccc-11e9-97ae-3c6c09c34e04.png)
 
 1. Verify the Java version
- * Go to the start menu and search for "Java" > open "Configure Java" > Click "About..."
- * Alternatively, you can open a Command Prompt and type `java -version`
+   * Open a `cmd` prompt and type `java -version`
 
-   ![image](https://cloud.githubusercontent.com/assets/12505463/16134934/33555860-33ee-11e6-8902-84cc9f445141.png)
+      ![image](https://user-images.githubusercontent.com/12505463/58216488-c746f680-7ccc-11e9-909b-b31de86e5294.png)
 
 1. Launch QZ Tray
- * If no shortcut has been created, `C:\ProgramData\Microsoft\Windows\Start Menu\Programs\QZ Tray`
+   * If no shortcut has been created, `C:\ProgramData\Microsoft\Windows\Start Menu\Programs\QZ Tray`
 
-### Mac OS X
+### macOS
 
-1. Make sure QZ Tray and other Java dependent software are closed out of
- * The easiest way to close out of QZ Tray is to go to the System Tray > QZ Tray > Exit
+1. Make sure QZ Tray and other Java dependent software are closed
+   * The easiest way to close out of QZ Tray is to go to the System Tray > QZ Tray > Exit
 1. **Optional:** Uninstall all Java versions
- * If you do not require a specific version of Java for another program, it is highly recommended to uninstall all versions currently installed prior to updating
- * Open a terminal (found in Applications > Utilities) and type the following commands:
+   * If you do not require a specific version of Java for another program, it is highly recommended to uninstall all versions currently installed prior to updating
+   * Open a terminal (found in Applications > Utilities) and type the following commands:
 
-  ```
-  sudo rm -fr /Library/Internet\ Plug-Ins/JavaAppletPlugin.plugin 
-  sudo rm -fr /Library/PreferencePanes/JavaControlPanel.prefpane
-  ```
-1. Download the Java [offline installer here](https://java.com/en/download/manual.jsp)
+     ```bash
+     sudo rm -fr /Library/Internet\ Plug-Ins/JavaAppletPlugin.plugin \
+     sudo rm -fr /Library/PreferencePanes/JavaControlPanel.prefpane \
+     sudo rm -rf /Library/LaunchAgents/com.oracle.java.Java-Updater.plist \
+     sudo rm -rf /Library/PrivilegedHelperTools/com.oracle.java.JavaUpdateHelper \
+     sudo rm -rf /Library/LaunchDaemons/com.oracle.java.Helper-Tool.plist \
+     sudo rm -rf /Library/Preferences/com.oracle.java.Helper-Tool.plist
+
+     # Change for jdk version
+     # AdoptOpenJDK is found in /Library/Java/JavaVirtualMachines/adoptopenjdk
+     sudo rm -rf /Library/Java/JavaVirtualMachines/jdk<version>.jdk
+     ```
+
+1. Download AdoptOpenJDK 11 64-bit (HotSpot JVM) [from adoptopenjdk.net](https://adoptopenjdk.net/?variant=openjdk11&jvmVariant=hotspot)
+ 
+   > **Note:** If the JDK version is installed, that must be upgraded as well, as QZ Tray defaults to the JDK version.
+
 1. Run the installer and follow the prompts on the screen
- * The download should look similar to`jre-8u91-macosx-x64.dmg`
+   * The download will look similar to `OpenJDK11U-jdk_x64_mac_hotspot_11.0.3_7.pkg`
 1. Verify the Java version
- * System Preferences > Java > About
+   * Open up a terminal and type `java -version`.  This will first return the JDK version on the system.  If JDK is not installed, it will return the JRE version. Whatever version is displayed from this command is the version of Java that QZ Tray will use.
+![image](https://user-images.githubusercontent.com/12505463/58216803-f3af4280-7ccd-11e9-8fd4-066b7bb4c18f.png)
 
-   > **Note:** If using the terminal `java -version` to detect the Java version, this will fallback on the JDK version found on the system.  It is best to use the above method.
+1. Test QZ Tray
+   * If there is no desktop shortcut, start QZ Tray by going to Applications > QZ Tray
+   * Test functionality by [visiting our demo page](https://demo.qz.io/).  Note that this page only works with 2.0 or higher.
 
 1. Launch QZ Tray
  * If there is no desktop shortcut, go to Applications > QZ Tray
 
 ### Linux
 
+AdoptOpenJDK has a PPA for Debian, Rhel, and OpenSUSE flavors of Linux. Below are instructions for Ubuntu. AdoptOpenJDK's documentation for other flavors [can be found here](https://medium.com/adoptopenjdk/adoptopenjdk-rpm-and-deb-files-7003ba38144e).
+
+Alternatively, you may download and install AdoptOpenJDK11 [directly from AdoptOpenJDK.net](https://adoptopenjdk.net/releases.html)
+
 1. Make sure QZ Tray and other Java dependent software are closed out of
- * The easiest way to close out of QZ Tray is to go to the System Tray > QZ Tray > Exit
+   * The easiest way to close out of QZ Tray is to go to the System Tray > QZ Tray > Exit
 
-1. Download and install Java
-
- #### Using the Terminal
- 
- AdoptOpenJDK has a PPA for Debian, Rhel, and OpenSUSE flavors of Linux. Below are instructions for Ubuntu. AdoptOpenJDK's documentation for other flavors [can be found here](https://medium.com/adoptopenjdk/adoptopenjdk-rpm-and-deb-files-7003ba38144e).
-
- Alternatively, you may download and install AdoptOpenJDK11 [directly from AdoptOpenJDK.net](https://adoptopenjdk.net/releases.html)
-
- ##### Ubuntu
- * Import AdoptOpenJDK's GPG Key
-   ```
+1. Add AdoptOpenJDK's PPA and install AdoptOpenJDK11
+   ```bash
+   # Import AdoptOpenJDK's GPG Key
    wget -qO - https://adoptopenjdk.jfrog.io/adoptopenjdk/api/gpg/key/public | sudo apt-key add -
-   ```
- * Add the PPA
-   ```
+
+   # Add the PPA
    sudo add-apt-repository --yes https://adoptopenjdk.jfrog.io/adoptopenjdk/deb/
-   ```
- * Update the package manager
-   ```
+
+   # Update the package manager
    sudo apt-get update
-   ```
- * Install AdoptOpenJDK11
-   ```
+
+   # Install AdoptOpenJDK11
    sudo apt-get install adoptopenjdk-11-hotspot
-   ```
-
- * On the command line
 
    ```
+
+1. Verify Java Version
+
+   ```bash
    java -version
    ```
-
- * If the wrong version of Java is displayed, you can use this command to switch
+   If the wrong version of Java is displayed, you can use this command to switch
 
    ```
    sudo update-alternatives --config java
@@ -106,6 +120,6 @@ Learn the recommended way to install, remove, or upgrade Java
 
 1. Launch QZ Tray
 
- If there is no desktop shortcut:
-  * Search for "QZ Tray"
-  * Go to `usr/share/applications` and find QZ Tray
+   If there is no desktop shortcut:
+   * Search for "QZ Tray"
+   * Go to `usr/share/applications` and find QZ Tray
