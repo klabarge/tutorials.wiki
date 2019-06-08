@@ -29,9 +29,10 @@
   * [2.0 USB Communication](2.0-usb-communication)
   * [2.0 API Overrides](2.0-api-overrides)
   * [Using QZ Tray](using-qz-tray)
-* [Generate Certificate](generate-certificate)
-* [Certificate Renewal](certificate-renewal)
-* [White Labeling](white-labeling)
+* Licensing/Renewing
+   * [Generate Certificate](generate-certificate)
+   * [Certificate Renewal](certificate-renewal)
+   * [White Labeling](white-labeling)
 * [Printer Emulators](printer-emulators)
 * [Print Server Deployment](print-server)
 * [Unattended Deployment](deployment)
