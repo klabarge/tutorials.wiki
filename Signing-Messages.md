@@ -16,15 +16,22 @@
  * A language capable of reading an RSA private key and generating an SHA1 base64 encoded signature hash.
  * Signing examples are available here: [`assets/signing`](https://github.com/qzind/tray/tree/2.0/assets/signing)
 
+### Contents
+
+* [Certificate](#loading-the-trusted-certificate)
+* [Signature](#supplying-the-signature)
+* [Signing Script]((#server-side-signing-method)
+* [Troubleshooting](#troubleshooting)
+   * [Client Side Signing](#client-side-signing)
+      * [`key is too short for SigAlg: keylen=99,sha1`](#client-side-signing)
+      * [`ReferenceError: RSAKey is not defined`](#rsakey-is-not-defined)
+
 ### Steps
 1. [Generate a Trusted Certificate (`digital-certificate.txt`)](generate-certificate).
 1. [Edit `qz.security.setCertificatePromise()`](#loading-the-trusted-certificate) to use your Trusted Certificate.
 1. [Edit `qz.security.setSignaturePromise()`](#supplying-the-signature) to use your server-side signing method.
 1. [Edit `sign-message.php`](#server-side-signing-method) to sign print requests with your private key.  
 Examples in other languages can be find in `demo/assets/signing` of QZ Tray.
-
-*  **Note:** *Your `public-key.txt` is not needed for signing.  Store your `public-key.txt` securely as you will need it for generating a new Trusted Certificate when it expires.*
-
 
 ***
 
@@ -140,6 +147,31 @@ A server-side signing method must be used in combination with the AJAX call.  Th
    ![image](https://cloud.githubusercontent.com/assets/12505463/22177781/290fd96e-dff3-11e6-9ed2-4f7ce981021a.png)
 
 ---
+
+### Troubleshooting
+
+#### Invalid JSON
+* If the browser console says `Invalid JSON`, try changing your HTTP headers in the sign-message example to use `text/plain` instead of `application/json`.  In PHP, this is done via:
+
+   ```diff
+   - header('Content-Type: application/json');
+   + header('Content-Type: text/plain');
+   ```
+
+  **Note:** This technique will vary depending on the server-side language being used.
+
+#### Client-side Signing
+
+##### Key is too short
+The console error: `key is too short for SigAlg: keylen=99,sha1` is a result of an incompatible private key with the JavaScript signing library, jsrsasign, used in client-side signing. The private-key.pem downloaded from our website needs to be converted using the below openssl command:
+
+```
+openssl rsa -in private-key.pem -out private-key-updated.pem
+```
+
+##### RSA Key is not defined
+
+The console error: `ReferenceError: RSAKey is not defined` generally indicates that the [jsrsasign-all-min.js URL](https://github.com/kjur/jsrsasign) has changed. We recommend that you download this file to prevent future updates causing issues.
 
 ### Advanced
 To override the Trusted Root certificate:
