@@ -26,18 +26,15 @@
 
 #### Desktop/software
 * [How do I debug QZ Tray?](#debugging-qz-tray)
-* [Why won't QZ Tray load?](#cannot-launch-software) 
+   * [How do I find the console logs](#console-logs)
+* [Why won't QZ Tray launch?](#cannot-launch-software)
+* [QZ Tray crashes](#software-is-crashing)
 * [Why can't I list my printers?](#cannot-list-printers)
 * [Why is my thermal printer only printing text characters?](#raw-printer-queues)
 
 #### Programming/API 
 * [How do I debug WebSockets?](#debugging-websockets)
-* [Why do I receive invalid JSON?](#invalid-json)
-
-* [Warning Dialogues:](2.0-signing-messages)
-   * [Client Side Signing](#client-side-signing)
-      * [`key is too short for SigAlg: keylen=99,sha1`](#client-side-signing)
-      * [`ReferenceError: RSAKey is not defined`](#rsakey-is-not-defined)
+* [The browser console is showing `_qz.tools.hash is not a function`](#other-errors)
 
 ***
 
@@ -57,15 +54,14 @@
 
 ##### Premium Support
 
-* When you [purchase Premium Support](http://buy.qz.io/) you are granted the ability to generate an Intermediate Certificate and a public/private key pair to suppress all warning dialogues.  This certificate has:
+When you [purchase Premium Support](http://buy.qz.io/) you are granted the ability to generate an Intermediate Certificate and a public/private key pair to suppress all warning dialogues.  This certificate has:
 
-   * No client/user limitations
-   * No domain restrictions
-   * It must be renewed annually (multiple years may be purchased at once)
+* No client/user limitations
+* No domain restrictions
+* It must be renewed annually (multiple years may be purchased at once)
+   *A single license will suffice for 99% of organizations*
 
-     *A single license will suffice for 99% of organizations*
-
-* The purchase of the premium version also provides technical support for one year.  The Technical Support Team of QZ Industries, LLC will work diligently to help integrate the software (installers, API, etc.) into your environment.  All questions are promised to be answered as fast as possible (usually well within a 24-hour period).
+The purchase of the premium version also provides technical support for one year.  The Technical Support Team of QZ Industries, LLC will work diligently to help integrate the software (installers, API, etc.) into your environment.  All questions are promised to be answered as fast as possible (usually well within a 24-hour period).
 
 ##### White Labeling
 We also offer a White Labeling option. This allows you to rebrand the software entirely with your company's logo. More information on this option can be found [here](white-labeling).
@@ -98,8 +94,6 @@ If you have updated the `digital-certificate.txt` per the [renewal steps](certif
 | ------------------|-----------------------------|
 | QZ Tray 2.1          | Java 8 / OpenJDK 1.8*       |
 | QZ Tray 2.0          | Java 7 / OpenJDK 1.7*       |
-| QZ Tray 1.9          | Java 7 / OpenJDK 1.7        |
-| QZ Print 1.9         | Java 6 / OpenJDK 1.6        |
 
 \*HTML printing in QZ Tray 2.x requires Java 8 + Java FX.<br>
 
@@ -137,7 +131,7 @@ If you have updated the `digital-certificate.txt` per the [renewal steps](certif
 
 ##### Logs
  * QZ Tray places log files in the following locations:
-   * Windows:  `%APPDATA%\qz`
+   * Windows: `%APPDATA%\qz`
    * Mac: `~/Library/Application Support/qz`
    * Linux: `~/.qz`
 
@@ -178,15 +172,15 @@ If you have updated the `digital-certificate.txt` per the [renewal steps](certif
 
  1. Sometimes custom `JAVA_HOME` environmental variables will prevent QZ Tray from loading.  If the software can be launched [via the command line](#debugging-qz-tray) this is likely the case. In windows this can be checked by going to **System > Advanced system settings > Environment Variables**
 
+ 1. **Insufficient Java Version** `"A Java Exception has occurred"` may appear if attempting to launch against an outdated Java version.  For a list of minimum Java requirements see [Java Versions](#java-versions).
 
+ 1. **Disk Corrupted:** Always try `fsck` (Linux), `Disk Utility` (MacOS) or `chkdsk` (Windows).  Physical drives can show strange symptoms when they are beginning to fail however SSDs hard drives are susceptible to a condition called "worn bits" or more properly "SSD Endurance" which is responsible for re-using NAND flash memory.  This process should be self-healing but on occasion can cause issues with certain drive firmwares.  Make sure to scan your disk for health when encountering launch issues.
+
+#### Software is Crashing
 
  1. **Images/PDFs cause software to stop working**: More commonly `Cannot call method public void qz.ws.PrintSocketClient#onMessage`, this is generally a sign that the JVM has hit an unrecoverable error.  The most common cause is large print operations on a 32-bit JVM.  A temporary workaround is to specify [`{ rasterize: false }`](https://qz.io/wiki/2.0-Pixel-Printing#rasterize) in the configuration, but this will only fix PDFs.  A permanent solution is to switch to a 64-bit JVM which allocates a larger heap space.  If 32-bit is required, additional heap space may be allocated via [command-line](#troubleshooting).
 
  1. **32-bit vs. 64-bit:** Some 64-bit workstations have both 32-bit and 64-bit Java versions installed.  If both are needed, make sure both are upgraded, otherwise, removing the 32-bit version is advised to assist with the troubleshooting process.
-
- 1. **Insufficient Java Version** `"A Java Exception has occurred"` may appear if attempting to launch against an outdated Java version.  For a list of minimum Java requirements see [Java Versions](#java-versions).
-
- 1. **Disk Corrupted:** Always try `fsck` (Linux), `Disk Utility` (MacOS) or `chkdsk` (Windows).  Physical drives can show strange symptoms when they are beginning to fail however SSDs hard drives are susceptible to a condition called "worn bits" or more properly "SSD Endurance" which is responsible for re-using NAND flash memory.  This process should be self-healing but on occasion can cause issues with certain drive firmwares.  Make sure to scan your disk for health when encountering launch issues.
 
 #### Cannot List Printers
 
@@ -245,28 +239,3 @@ By default, QZ Tray suppresses verbose websocket information from the console, h
    * Cause: Make sure the page is being rendered with UTF-8 `<meta charset='utf-8'>`.
 * Error: `WebSocket connection to 'wss://localhost:8181/' failed: Error in connection establishment: net::ERR_CONNECTION_CLOSED`
    * Cause:  Java 9 (Beta) is known to cause this error.  Please downgraded to a supported [Java version](#java-versions).
-
-#### Invalid JSON
-* If the browser console says `Invalid JSON`, try changing your HTTP headers in the sign-message example to use `text/plain` instead of `application/json`.  In PHP, this is done via:
-
-   ```diff
-   - header('Content-Type: application/json');
-   + header('Content-Type: text/plain');
-   ```
-
-  **Note:** This technique will vary depending on the server-side language being used.
-
-***
-
-#### Client-side Signing
-
-##### Key is too short
-The console error: `key is too short for SigAlg: keylen=99,sha1` is a result of an incompatible private key with the JavaScript signing library, jsrsasign, used in client-side signing. The private-key.pem downloaded from our website needs to be converted using the below openssl command:
-
-```
-openssl rsa -in private-key.pem -out private-key-updated.pem
-```
-
-##### RSA Key is not defined
-
-The console error: `ReferenceError: RSAKey is not defined` generally indicates that the [jsrsasign-all-min.js URL](https://github.com/kjur/jsrsasign) has changed. We recommend that you download this file to prevent future updates causing issues.
