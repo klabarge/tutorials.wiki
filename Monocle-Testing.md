@@ -4,7 +4,7 @@ To build:
 
 | |Windows| macOS | Ubuntu |
 |-|-------|-------|--------|
-|Basic | ⛔️ |✅ |        |
+|Basic | ⛔️ |✅ |  ⛔️ |
 
 ### Errors
 
