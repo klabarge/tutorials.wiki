@@ -26,7 +26,7 @@ We have examples in many other languages including: [Ruby, Python, JavaScript, C
 2. Create a function/controller on your back-end server. In this example, we created `sign-message.php` with the below contents.
    * Make sure to update the `$KEY` with the correct path to your private key.
 
-That's it! In the next steps we will call this function using AJAX.
+In the next steps we will call this function using AJAX.
 
 ```php
 <?php
@@ -60,27 +60,27 @@ Both of these functions are required in order to remove all of the dialogue warn
 2. Add the below code snippet to your webpage, before any qz function calls.
    * You can test if your certificate is loading properly by connecting to your webpage. If the dialogue pop-up contains your company's information, this is working correctly.
 
-```js
-qz.security.setCertificatePromise(function(resolve, reject) {
-   fetch("assets/signing/digital-certificate.txt", {cache: 'no-store', headers: {'Content-Type': 'text/plain'}})
-      .then(function(data) { data.ok ? resolve(data.text()) : reject(data.text()); });
-});
-```
+   ```js
+   qz.security.setCertificatePromise(function(resolve, reject) {
+      fetch("assets/signing/digital-certificate.txt", {cache: 'no-store', headers: {'Content-Type': 'text/plain'}})
+         .then(function(data) { data.ok ? resolve(data.text()) : reject(data.text()); });
+   });
+   ```
 
 `fetch()` can be replaced with any ajax library of choice (`$.ajax()`, `xhr`, `PageMethods`, etc). We will use `fetch()` in the example below to retrieve the contents of the `digital-certificate.txt`.
 
 #### setSignaturePromise
 1. Add this function directly below your `setCertificatePromise`
 
-```js
-qz.security.setSignatureAlgorithm("SHA512"); // Since 2.1
-qz.security.setSignaturePromise(function(toSign) {
-   return function(resolve, reject) {
-      fetch("/secure/url/for/sign-message?request=" + toSign, {method: 'POST', cache: 'no-store', headers: {'Content-Type': 'text/plain'}})
-         .then(function(data) { data.ok ? resolve(data.text()) : reject(data.text()); });
-   };
-});
-```
+   ```js
+   qz.security.setSignatureAlgorithm("SHA512"); // Since 2.1
+   qz.security.setSignaturePromise(function(toSign) {
+      return function(resolve, reject) {
+         fetch("/secure/url/for/sign-message?request=" + toSign, {method: 'POST', cache: 'no-store', headers: {'Content-Type': 'text/plain'}})
+            .then(function(data) { data.ok ? resolve(data.text()) : reject(data.text()); });
+      };
+   });
+   ```
 
 ### Troubleshooting
 
@@ -89,7 +89,6 @@ qz.security.setSignaturePromise(function(toSign) {
 ### Advanced
 
 #### Key Requirements
-* Private-key This private key MUST be 2048-bit
 
 | Component                 | Format   | Description                                                  |
 |---------------------------|----------|--------------------------------------------------------------|
@@ -97,7 +96,7 @@ qz.security.setSignaturePromise(function(toSign) {
 | `private-key.pfx`         | `PKCS#12` | :key: Optionally replaces `.pem` file for .NET environments, must be 2048-bit |
 | `digital-certificate.txt` | `x509`   |:lock: Trusted certificate                                    |
 
-To override the Trusted Root certificate:
+#### To override the Trusted Root certificate:
 * Launch QZ Tray using manually specified certificate (since 1.9.7)
 
    ```bash
