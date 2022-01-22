@@ -53,10 +53,7 @@ exit(1);
 Both of these functions are required in order to remove all of the dialogue warnings. QZ Tray will automatically call these as needed.
 
 * `qz.security.setCertificatePromise` - This function is called automatically when the initial websocket connection between the browser and QZ Tray is attempted.
-<img width="400" alt="image" src="https://user-images.githubusercontent.com/12505463/150620043-a287e110-c0c7-42f4-87eb-2420cf6e02d3.png">
-
 * `qz.security.setSignaturePromise` - This function is called automatically on each print/function call. It is responsible for getting a base64 signature from the back-end function created in the previous step.
-<img width="468" alt="image" src="https://user-images.githubusercontent.com/12505463/150620353-d3b545f9-40e6-4786-a719-0c4803c374d4.png">
 
 #### setCertificatePromise
 1. First, copy `digital-certificate.txt` to your server. Make this publicly available so it can be accessed through AJAX.
