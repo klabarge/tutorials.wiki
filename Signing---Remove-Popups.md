@@ -1,29 +1,67 @@
 1. [Generate Signing Keys](#generate-signing-keys)
-1. [Setup Server-Side Function](#server-side)
-2. [Configuration type 1: Server-side signing](#server-side-signing)
-   * front-end function
-   * back-end function
-3. Configuration type 2: Client-side signing
-4. Troubleshooting
-5. Advanced
+1. [Create your back-end function](#create-your-back-end-function)
+   * Copy your private key to your server
+   * Create your back-end function (e.g. `sign-message.php`)
+1. Create your front-end functions
+   * Copy `digital-certificate.txt` to your server
+   * Create `qz.security.setCertificatePromise`
+   * Create `qz.security.setSignaturePromise`
+1. Alternative setup - pure client-side signing
+1. Troubleshooting
+1. Advanced
 
-### Generate Signing Keys
+## Generate Signing Keys
+In order to remove the dialogue warnings, a certificate and private trusted by the root certificate in QZ Tray must be generated. "Premium Support" and "Company Branded" customers may generate a `digital-certificate.txt` and a `private-key` in `pem` and `pfx` formats [through our portal following these steps](https://qz.io/wiki/generate-certificate)
 
-In order to remove the dialogue warnings, a certificate and private trusted by the root certificate in QZ Tray must be generated. "Premium Support" and "Company Branded" customers may generate a `digital-certificate.txt` and `private-key.pem` [through our portal following these steps](https://qz.io/wiki/generate-certificate)
-
-### Server-Side Signing
-
+## Server-Side Signing
 Utilizing a back end function / controller is the preferred method for implementing signing. If a 100% client-side solution is mandatory, please skip this step and go to [Client side - JavaScript Signing](#javascript-signing).
 
-#### Your back end function
+### Create your back-end function
 
-Essentially any server-side language is supported as long as it is capable of returning a base64 signature. Examples in other languages including: Ruby, Python, JavaScript, C#, J#, Java, ASP and VB can be [found here](#https://github.com/qzind/tray/tree/2.0/assets/signing)
+Any language capable of reading an RSA private key and generating an SHA512 (or for 2.0 users, SHA1) base64 encoded signature hash will work.
+We have examples in many other languages including: [Ruby, Python, JavaScript, C#, J#, Java, ASP and VB](#https://github.com/qzind/tray/tree/2.0/assets/signing)
 
-#### Your client side function
+1. Move your `private-key.pem` to your back-end server. 
+   * **Note:** If in a .NET environment, you will need to use the `pfx` format instead.
+2. Create a function/controller on your back-end server. In this example, we created `sign-message.php` with the below contents.
+   * Make sure to update the `$KEY` with the correct path to your private key.
 
-`qz.security.setCertificatePromise` must be present in your JavaScript.
+That's it! In the next steps we will call this function using AJAX.
 
-`fetch()` can be replaced with any ajax library of choice (`$.ajax()`, `xhr`, `PageMethods`, etc). We will use `fetch()` in the example below to retrieve the contents of the `digital-certificate.txt`.
+```php
+<?php
+$KEY = 'path/to/private-key.pem';
+
+$req = $_POST['request']; //POST method
+$privateKey = openssl_get_privatekey(file_get_contents($KEY));
+
+$signature = null;
+openssl_sign($req, $signature, $privateKey, "sha512"); // Use "sha1" for QZ Tray 2.0 and older
+
+if ($signature) {
+   header("Content-type: text/plain");
+   echo base64_encode($signature);
+   exit(0);
+}
+
+echo '<h1>Error signing message</h1>';
+exit(1);
+?>
+```
+
+### Your client side functions
+Both of these functions are required in order to remove all of the dialogue warnings. QZ Tray will automatically call these as needed.
+
+* `qz.security.setCertificatePromise` - This function is called automatically when the initial websocket connection between the browser and QZ Tray is attempted.
+<img width="400" alt="image" src="https://user-images.githubusercontent.com/12505463/150620043-a287e110-c0c7-42f4-87eb-2420cf6e02d3.png">
+
+* `qz.security.setSignaturePromise` - This function is called automatically on each print/function call. It is responsible for getting a base64 signature from the back-end function created in the previous step.
+<img width="468" alt="image" src="https://user-images.githubusercontent.com/12505463/150620353-d3b545f9-40e6-4786-a719-0c4803c374d4.png">
+
+#### setCertificatePromise
+1. First, copy `digital-certificate.txt` to your server. Make this publicly available so it can be accessed through AJAX.
+2. Add the below code snippet to your webpage, before any qz function calls.
+   * You can test if your certificate is loading properly by connecting to your webpage. If the dialogue pop-up contains your company's information, this is working correctly.
 
 ```js
 qz.security.setCertificatePromise(function(resolve, reject) {
@@ -31,3 +69,50 @@ qz.security.setCertificatePromise(function(resolve, reject) {
       .then(function(data) { data.ok ? resolve(data.text()) : reject(data.text()); });
 });
 ```
+
+`fetch()` can be replaced with any ajax library of choice (`$.ajax()`, `xhr`, `PageMethods`, etc). We will use `fetch()` in the example below to retrieve the contents of the `digital-certificate.txt`.
+
+#### setSignaturePromise
+1. Add this function directly below your `setCertificatePromise`
+
+```js
+qz.security.setSignatureAlgorithm("SHA512"); // Since 2.1
+qz.security.setSignaturePromise(function(toSign) {
+   return function(resolve, reject) {
+      fetch("/secure/url/for/sign-message?request=" + toSign, {method: 'POST', cache: 'no-store', headers: {'Content-Type': 'text/plain'}})
+         .then(function(data) { data.ok ? resolve(data.text()) : reject(data.text()); });
+   };
+});
+```
+
+### Troubleshooting
+
+1. Your certificate and private-key do not match
+
+### Advanced
+
+#### Key Requirements
+* Private-key This private key MUST be 2048-bit
+
+| Component                 | Format   | Description                                                  |
+|---------------------------|----------|--------------------------------------------------------------|
+| `private-key.pem`         | `PKCS#8` | :key: Private key used for signing, must be 2048-bit                           |
+| `private-key.pfx`         | `PKCS#12` | :key: Optionally replaces `.pem` file for .NET environments, must be 2048-bit |
+| `digital-certificate.txt` | `x509`   |:lock: Trusted certificate                                    |
+
+To override the Trusted Root certificate:
+* Launch QZ Tray using manually specified certificate (since 1.9.7)
+
+   ```bash
+   java -Xms512M -DtrustedRootCert=override.crt -jar qz-tray.jar
+   ```
+
+   * For more command-line options, see [Command Line Usage](Command-Line#command-line-usage)
+
+* Or alternately via `qz-tray.properties` (since 2.0.2)
+
+   ```properties
+   authcert.override=override.crt
+   ```
+
+* Or since 2.1, just provide a file called `override.crt` (e.g. `C:\Program Files\QZ Tray\override.crt`)
