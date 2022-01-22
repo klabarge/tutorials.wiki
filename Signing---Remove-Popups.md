@@ -1,4 +1,5 @@
 1. [Generate Signing Keys](#generate-signing-keys)
+   * Move these to your server
 1. [Create your back-end function](#create-your-back-end-function)
    * Copy your private key to your server
    * Create your back-end function (e.g. `sign-message.php`)
@@ -13,6 +14,13 @@
 ## Generate Signing Keys
 In order to remove the dialogue warnings, a certificate and private trusted by the root certificate in QZ Tray must be generated. "Premium Support" and "Company Branded" customers may generate a `digital-certificate.txt` and a `private-key` in `pem` and `pfx` formats [through our portal following these steps](https://qz.io/wiki/generate-certificate)
 
+Once you've downloaded these, copy them to your server
+
+1. Move your `private-key.pem` to your back-end server. 
+   * **Note:** If in a .NET environment, you will need to use the `pfx` format instead.
+1. Move `digital-certificate.txt` to your server. Make this publicly available so it can be accessed through AJAX.
+   * **Note:** This will need to be replaced every 1-5 years, depending how long you purchased support for
+
 ## Server-Side Signing
 Utilizing a back end function / controller is the preferred method for implementing signing. If a 100% client-side solution is mandatory, please skip this step and go to [Client side - JavaScript Signing](#javascript-signing).
 
@@ -21,9 +29,7 @@ Utilizing a back end function / controller is the preferred method for implement
 Any language capable of reading an RSA private key and generating an SHA512 (or for 2.0 users, SHA1) base64 encoded signature hash will work.
 We have examples in many other languages including: [Ruby, Python, JavaScript, C#, J#, Java, ASP and VB](#https://github.com/qzind/tray/tree/2.0/assets/signing)
 
-1. Move your `private-key.pem` to your back-end server. 
-   * **Note:** If in a .NET environment, you will need to use the `pfx` format instead.
-2. Create a function/controller on your back-end server. In this example, we created `sign-message.php` with the below contents.
+1. Create a function/controller on your back-end server. In this example, we created `sign-message.php` with the below contents.
    * Make sure to update the `$KEY` with the correct path to your private key.
 
 In the next steps we will call this function using AJAX.
@@ -56,8 +62,8 @@ Both of these functions are required in order to remove all of the dialogue warn
 * `qz.security.setSignaturePromise` - This function is called automatically on each print/function call. It is responsible for getting a base64 signature from the back-end function created in the previous step.
 
 #### setCertificatePromise
-1. First, copy `digital-certificate.txt` to your server. Make this publicly available so it can be accessed through AJAX.
-2. Add the below code snippet to your webpage, before any qz function calls.
+
+1. Add the below code snippet to your webpage, before any qz function calls.
    * You can test if your certificate is loading properly by connecting to your webpage. If the dialogue pop-up contains your company's information, this is working correctly.
 
    ```js
@@ -67,7 +73,7 @@ Both of these functions are required in order to remove all of the dialogue warn
    });
    ```
 
-`fetch()` can be replaced with any ajax library of choice (`$.ajax()`, `xhr`, `PageMethods`, etc). We will use `fetch()` in the example below to retrieve the contents of the `digital-certificate.txt`.
+> `fetch()` can be replaced with any ajax library of choice (`$.ajax()`, `xhr`, `PageMethods`, etc).
 
 #### setSignaturePromise
 1. Add this function directly below your `setCertificatePromise`
