@@ -1,0 +1,1 @@
+1. Launch QZ Tray to copy the demo folder
