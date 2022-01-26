@@ -1,15 +1,15 @@
 1. [Generate Signing Keys](#generate-signing-keys)
-   * Move these to your server
+   * Login to our portal to generate signing keys
+   * Copy the keys to your server
 1. [Create your back-end function](#create-your-back-end-function)
-   * Copy your private key to your server
    * Create your back-end function (e.g. `sign-message.php`)
-1. Create your front-end functions
-   * Copy `digital-certificate.txt` to your server
-   * Create `qz.security.setCertificatePromise`
-   * Create `qz.security.setSignaturePromise`
-1. Alternative setup - pure client-side signing
+1. Create your client-side functions
+   * [Create `qz.security.setCertificatePromise`](#setCertificatePromise)
+   * [Create `qz.security.setSignaturePromise`](#setSignaturePromise)
 1. Troubleshooting
-1. Advanced
+1. Advanced Configurations
+   * [Client Side Signing with JavaScript](#client-side-signing-with-JavaScript)
+
 
 ## Generate Signing Keys
 In order to remove the dialogue warnings, a certificate and private trusted by the root certificate in QZ Tray must be generated. "Premium Support" and "Company Branded" customers may generate a `digital-certificate.txt` and a `private-key` in `pem` and `pfx` formats [through our portal following these steps](https://qz.io/wiki/generate-certificate)
@@ -29,7 +29,7 @@ Utilizing a back end function / controller is the preferred method for implement
 Any language capable of reading an RSA private key and generating an SHA512 (or for 2.0 users, SHA1) base64 encoded signature hash will work.
 We have examples in many other languages including: [Ruby, Python, JavaScript, C#, J#, Java, ASP and VB](#https://github.com/qzind/tray/tree/2.0/assets/signing)
 
-1. Create a function/controller on your back-end server. In this example, we created `sign-message.php` with the below contents.
+* Create a function/controller on your back-end server. In this example, we created `sign-message.php` with the below contents.
    * Make sure to update the `$KEY` with the correct path to your private key.
 
 In the next steps we will call this function using AJAX.
@@ -63,7 +63,7 @@ Both of these functions are required in order to remove all of the dialogue warn
 
 #### setCertificatePromise
 
-1. Add the below code snippet to your webpage, before any qz function calls.
+* Add the below code snippet to your webpage, before any qz function calls.
    * You can test if your certificate is loading properly by connecting to your webpage. If the dialogue pop-up contains your company's information, this is working correctly.
 
    ```js
@@ -76,7 +76,7 @@ Both of these functions are required in order to remove all of the dialogue warn
 > `fetch()` can be replaced with any ajax library of choice (`$.ajax()`, `xhr`, `PageMethods`, etc).
 
 #### setSignaturePromise
-1. Add this function directly below your `setCertificatePromise`
+* Add this function directly below your `setCertificatePromise`
 
    ```js
    qz.security.setSignatureAlgorithm("SHA512"); // Since 2.1
@@ -92,15 +92,9 @@ Both of these functions are required in order to remove all of the dialogue warn
 
 1. Your certificate and private-key do not match
 
-### Advanced
+### Advanced Configurations
 
-#### Key Requirements
-
-| Component                 | Format   | Description                                                  |
-|---------------------------|----------|--------------------------------------------------------------|
-| `private-key.pem`         | `PKCS#8` | :key: Private key used for signing, must be 2048-bit                           |
-| `private-key.pfx`         | `PKCS#12` | :key: Optionally replaces `.pem` file for .NET environments, must be 2048-bit |
-| `digital-certificate.txt` | `x509`   |:lock: Trusted certificate                                    |
+#### Client Side Signing with JavaScript
 
 #### To override the Trusted Root certificate:
 * Launch QZ Tray using manually specified certificate (since 1.9.7)
@@ -118,3 +112,12 @@ Both of these functions are required in order to remove all of the dialogue warn
    ```
 
 * Or since 2.1, just provide a file called `override.crt` (e.g. `C:\Program Files\QZ Tray\override.crt`)
+
+
+##### Key Requirements
+
+| Component                 | Format   | Description                                                  |
+|---------------------------|----------|--------------------------------------------------------------|
+| `private-key.pem`         | `PKCS#8` | :key: Private key used for signing, must be 2048-bit                           |
+| `private-key.pfx`         | `PKCS#12` | :key: Optionally replaces `.pem` file for .NET environments, must be 2048-bit |
+| `digital-certificate.txt` | `x509`   |:lock: Trusted certificate                                    |
