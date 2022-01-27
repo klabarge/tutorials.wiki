@@ -74,6 +74,9 @@ In the folder `demo\assets\signing` you will find examples for various languages
         };
     });
 ```
+
+That's it!
+
 ## Option 2 - Client Side Signing
 As mentioned previously, this method is less preferred than server side signing. This method exposes the private key and signature to the client. Additionally, this method requires more work to maintain at renewal time.
 
