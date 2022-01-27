@@ -1,3 +1,22 @@
+### Compatibility
+* :white_check_mark: 2.1 | :white_check_mark: 2.0 | :white_check_mark: 1.9 | [...](Roadmap)
+
+## Background
+Removing pop-ups to achieve silent printing requires message signing for each print function. This tutorial will demonstrate the steps needed for leveraging our `digital-certificate.txt` and `private-key.pem` to sign messages.
+
+## Walk Through Tutorials
+
+We have several tutorials/videos that walk you through using the `demo` and `sample.html` webpage that ships with our software.
+
+* Video tutorials 🎥 :
+    * [C# Signing Tutorial (YouTube)](https://youtu.be/u3XcvAEWvEI)
+    * [PHP Signing Tutorial (YouTube)](https://youtu.be/OalEU2mZdEw)
+    * [JavaScript Signing Tutorial (YouTube)](https://youtu.be/X72y6ZZTWzE)
+* Written tutorials 📜 :
+   * [PHP Signing Tutorial](#)
+   * [JavaScript Signing Tutorial](#)
+
+## Overview
 1. [Generate Signing Keys](#generate-signing-keys)
    * Login to our portal to generate signing keys
    * Copy the keys to your webserver
