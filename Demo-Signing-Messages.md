@@ -75,7 +75,6 @@ As mentioned previously, this method is less preferred than server side signing.
 ### JavaScript Signing Function
 
 #### setCertificatePromise
-
 1. Edit the `sample.html` page in the root of the demo folder and find the `setCertificatePromise()` function.
 2. Paste the contents of your `digital-certificate.txt` directly in in the `reslove();`.
    * **Note:** You will need to edit the contents of the certificate to be in JavaScript format. The easiest way to convert this is to use a text editor with regex capabilities (Notepad ++, VSCode). **Find:** `\n`, **Replace:** `\\n" +\n"`
@@ -149,7 +148,6 @@ qz.security.setCertificatePromise(function(resolve, reject) {
 ```
 
 #### setSignaturePromise
-
 1. Go to `assets\signing\sign-message.js` and edit it.
 1. Set the value of `privateKey` to the contents of `private-key.pem`. Just like with the certificate, you will want to use regex to properly format the string.
 1. Go back to `sample.html` and include the these before the `<body>` of the page
