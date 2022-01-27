@@ -13,13 +13,11 @@ We have several tutorials/videos that walk you through using the `demo` and `sam
     * [PHP Signing Tutorial (YouTube)](https://youtu.be/OalEU2mZdEw)
     * [JavaScript Signing Tutorial (YouTube)](https://youtu.be/X72y6ZZTWzE)
 * Written tutorials 📜 :
-   * [PHP Signing Tutorial](signing-examples)
+   * [PHP Signing Tutorial](signing-examples#php)
    * [JavaScript Signing Tutorial](signing-examples#javascript)
 
 ## Overview
 1. [Generate Signing Keys](#generate-signing-keys)
-   * Login to our portal to generate signing keys
-   * Copy the keys to your webserver
 1. [Create your back-end function](#create-your-back-end-function)
    * [Create your back-end function](#create-your-back-end-function)
 1. [Create your client-side functions](#create-your-client-side-functions)
@@ -27,10 +25,12 @@ We have several tutorials/videos that walk you through using the `demo` and `sam
    * [Create `qz.security.setSignaturePromise`](#setSignaturePromise)
 1. [Troubleshooting](#troubleshooting)
 1. [Advanced Configurations](#advanced-configurations)
-   * [Client Side Signing with JavaScript](#client-side-signing-with-JavaScript)
+   * [Client Side Signing with JavaScript](signing-examples#javascript)
+   * [Alternatives to `fetch();`](#alternatives-to-fetch)
+   * [Key Requirements](#key-requirements)
 
 ## Generate Signing Keys
-In order to remove the dialogue warnings, a certificate and private trusted by the root certificate in QZ Tray must be generated. "Premium Support" and "Company Branded" customers may generate a `digital-certificate.txt` and a `private-key` in `pem` and `pfx` formats [through our portal following these steps](https://qz.io/wiki/generate-certificate)
+In order to remove the dialogue warnings, a certificate and private trusted by the root certificate in QZ Tray must be generated. "Premium Support" and "Company Branded" customers may generate a `digital-certificate.txt` and a `private-key` in `pem` and `pfx` formats [through our portal following these steps](generate-certificate)
 
 Once you've downloaded these, copy them to your webserver.
 
@@ -40,11 +40,11 @@ Once you've downloaded these, copy them to your webserver.
    * **Note:** This will need to be replaced every 1-5 years, depending how long you purchased support for
 
 ## Server-Side Signing
-Utilizing a back end function / controller is the preferred method for implementing signing. If a 100% client-side solution is mandatory, please skip this step and go to [Client side - JavaScript Signing](#javascript-signing).
+Utilizing a back end function / controller is the preferred method for implementing signing. If a 100% client-side solution is mandatory, please reference this tutorial for a [JavaScript signing example](#signing-examples#javascript).
 
 ### Create your back end function
 Any language capable of reading an RSA private key and generating an SHA512 (or for 2.0 users, SHA1) base64 encoded signature hash will work.
-We have examples in many other languages including: [Ruby, Python, JavaScript, C#, J#, Java, ASP and VB](#https://github.com/qzind/tray/tree/2.0/assets/signing)
+We have examples in many other languages including: [Ruby, Python, JavaScript, C#, J#, Java, ASP and VB](https://github.com/qzind/tray/tree/master/assets/signing)
 
 * Create a function/controller on your back-end server. In this example, we created `sign-message.php` with the below contents.
    * Make sure to update the `$KEY` with the correct path to your private key.
@@ -118,9 +118,9 @@ That's it! If everything is working, all dialogue windows should be trusted. You
 
 A pure client side/offline solution is supported. This method is not preferred as it exposes your private key and signature. Please refer to the below guide for a walk-through tutorial on this setup.
 
-* [Client side signing with JavaScript](#)
+* [Client side signing with JavaScript](signing-examples#javascript)
 
-### Alternatives to AJAX
+### Alternatives to fetch
 Our samples use `fetch();`, however you can use any AJAX method to retrieve the certificate/signature
 
 #### $`.ajax` Method:
@@ -145,6 +145,13 @@ qz.security.setSignaturePromise(function (toSign) {
 });
 ```
 
+### Key Requirements
+| Component                 | Format   | Description                                                  |
+|---------------------------|----------|--------------------------------------------------------------|
+| `private-key.pem`         | `PKCS#8` | :key: Private key used for signing, must be 2048-bit                           |
+| `private-key.pfx`         | `PKCS#12` | :key: Optionally replaces `.pem` file for .NET environments, must be 2048-bit |
+| `digital-certificate.txt` | `x509`   |:lock: Trusted certificate                                    |
+
 ### To override the Trusted Root certificate:
 * Launch QZ Tray using manually specified certificate (since 1.9.7)
 
@@ -161,11 +168,3 @@ qz.security.setSignaturePromise(function (toSign) {
    ```
 
 * Or since 2.1, just provide a file called `override.crt` (e.g. `C:\Program Files\QZ Tray\override.crt`)
-
-#### Key Requirements
-
-| Component                 | Format   | Description                                                  |
-|---------------------------|----------|--------------------------------------------------------------|
-| `private-key.pem`         | `PKCS#8` | :key: Private key used for signing, must be 2048-bit                           |
-| `private-key.pfx`         | `PKCS#12` | :key: Optionally replaces `.pem` file for .NET environments, must be 2048-bit |
-| `digital-certificate.txt` | `x509`   |:lock: Trusted certificate                                    |
