@@ -12,8 +12,8 @@ If you'd rather watch a video explaining this, we have that too!
 ## Outline
 1. [Generate your signing keys](#generate-signing-keys)
 1. [Setup the Sample Environment](#setup-the-sample-environment)
-1. [Option 1 - Server Side Signing](#php)
-1. [Option 2 - Client Side Signing](#javascript)
+1. [Option 1 - Server Side Signing (PHP)](#php)
+1. [Option 2 - Client Side Signing (JavaScript)](#javascript)
 
 ## Generate Signing Keys
 In order to remove the dialogue warnings, a certificate and private trusted by the root certificate in QZ Tray must be generated. "Premium Support" and "Company Branded" customers may generate a `digital-certificate.txt` and a `private-key` in `pem` and `pfx` formats [through our portal](https://qz.io/wiki/generate-certificate)
