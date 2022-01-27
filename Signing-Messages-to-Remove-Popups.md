@@ -2,12 +2,12 @@
    * Login to our portal to generate signing keys
    * Copy the keys to your webserver
 1. [Create your back-end function](#create-your-back-end-function)
-   * Create your back-end function (e.g. `sign-message.php`)
+   * [Create your back-end function](#create-your-back-end-function)
 1. [Create your client-side functions](#create-your-client-side-functions)
    * [Create `qz.security.setCertificatePromise`](#setCertificatePromise)
    * [Create `qz.security.setSignaturePromise`](#setSignaturePromise)
-1. Troubleshooting
-1. Advanced Configurations
+1. [Troubleshooting](#troubleshooting)
+1. [Advanced Configurations](#advanced-configurations)
    * [Client Side Signing with JavaScript](#client-side-signing-with-JavaScript)
 
 ## Generate Signing Keys
@@ -56,10 +56,8 @@ exit(1);
 ### Create your client side functions
 Both of these functions are required in order to remove all of the dialogue warnings. QZ Tray will automatically call these as needed.
 
-* **`qz.security.setCertificatePromise`** - This function is called automatically when the initial websocket connection between the browser and QZ Tray is attempted.
-* **`qz.security.setSignaturePromise`** - This function is called automatically on each print/function call. It is responsible for getting a base64 signature from the back-end function created in the previous step.
-
 #### setCertificatePromise
+This function is called automatically when the initial websocket connection between the browser and QZ Tray is attempted.
 
 * Add the below code snippet to your webpage, before any qz function calls.
    * You can test if your certificate is loading properly by connecting to your webpage. If the dialogue pop-up contains your company's information, this is working correctly.
@@ -74,6 +72,8 @@ Both of these functions are required in order to remove all of the dialogue warn
 > `fetch()` can be replaced with any ajax library of choice (`$.ajax()`, `xhr`, `PageMethods`, etc).
 
 #### setSignaturePromise
+This function is called automatically on each print/function call. It is responsible for getting a base64 signature from the back-end function created in the previous step.
+
 * Add this function directly below your `setCertificatePromise`
 
    ```js
@@ -86,9 +86,12 @@ Both of these functions are required in order to remove all of the dialogue warn
    });
    ```
 
+That's it! If everything is working, all dialogue windows should be trusted. You should be able to "Allow" and "Remember this decision".
+
 ### Troubleshooting
 
 1. Your certificate and private-key do not match
+1. Your server side controller is not returning a signature
 
 ### Advanced Configurations
 
