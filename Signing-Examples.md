@@ -20,7 +20,7 @@ In order to remove the dialogue warnings, a certificate and private trusted by t
 
 * [Reference this guide to generate your signing keys](https://qz.io/wiki/generate-certificate)
 
-## Setup the sample environment
+## Setup the Sample Environment
 For demonstration purposes, QZ Tray ships with `sample.html` for a complete demo of the product and features. We will be using this as a baseline for this tutorial.
 
 1. Copy the `demo` folder that's installed with the client to your webserver
