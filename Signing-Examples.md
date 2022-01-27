@@ -1,13 +1,19 @@
+*  :white_check_mark: 2.1 | :white_check_mark: 2.0 | :no_entry: 1.9 | [...](Roadmap)
+
+## Background
+This page will walk you through setting up message signing in either PHP or JavaScript using the `demo` folder that is bundled with the QZ Tray client.
+
+If you'd rather watch a video explaining this, we have that too!
+* Video tutorials 🎥 :
+    * [C# Signing Tutorial (YouTube)](https://youtu.be/u3XcvAEWvEI)
+    * [PHP Signing Tutorial (YouTube)](https://youtu.be/OalEU2mZdEw)
+    * [JavaScript Signing Tutorial (YouTube)](https://youtu.be/X72y6ZZTWzE)
+
+## Outline
 1. [Generate your signing keys](#generate-signing-keys)
 1. [Setup the Sample Environment](#setup-the-sample-environment)
 1. [Option 1 - Server Side Signing](#php)
-   * [Edit sign-message.php](#edit-the-server-side-function)
-   * [Edit setCertificatePromise](#setCertificatePromise)
-   * [Edit setSignaturePromise](#setSignaturePromise)
 1. [Option 2 - Client Side Signing](#javascript)
-   * [Edit setCertificatePromise](#)
-   * [Edit sign-message.js](#signing-function)
-   * [Include Libraries](#)
 
 ## Generate Signing Keys
 In order to remove the dialogue warnings, a certificate and private trusted by the root certificate in QZ Tray must be generated. "Premium Support" and "Company Branded" customers may generate a `digital-certificate.txt` and a `private-key` in `pem` and `pfx` formats [through our portal](https://qz.io/wiki/generate-certificate)
