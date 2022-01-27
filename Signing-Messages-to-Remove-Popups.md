@@ -88,20 +88,20 @@ This function is called automatically on each print/function call. It is respons
 
 That's it! If everything is working, all dialogue windows should be trusted. You should be able to "Allow" and "Remember this decision".
 
-### Troubleshooting
+## Troubleshooting
 
 1. Your certificate and private-key do not match
 1. Your server side controller is not returning a signature
 
-### Advanced Configurations
+## Advanced Configurations
 
-#### Client Side Signing with JavaScript
+### Client Side Signing with JavaScript
 
 A pure client side/offline solution is supported. This method is not preferred as it exposes your private key and signature. Please refer to the below guide for a walk-through tutorial on this setup.
 
 * [Client side signing with JavaScript](#)
 
-#### To override the Trusted Root certificate:
+### To override the Trusted Root certificate:
 * Launch QZ Tray using manually specified certificate (since 1.9.7)
 
    ```bash
@@ -119,7 +119,7 @@ A pure client side/offline solution is supported. This method is not preferred a
 * Or since 2.1, just provide a file called `override.crt` (e.g. `C:\Program Files\QZ Tray\override.crt`)
 
 
-##### Key Requirements
+#### Key Requirements
 
 | Component                 | Format   | Description                                                  |
 |---------------------------|----------|--------------------------------------------------------------|
