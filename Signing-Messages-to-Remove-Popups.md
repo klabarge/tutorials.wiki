@@ -120,6 +120,31 @@ A pure client side/offline solution is supported. This method is not preferred a
 
 * [Client side signing with JavaScript](#)
 
+### Alternatives to AJAX
+Our samples use `fetch();`, however you can use any AJAX method to retrieve the certificate/signature
+
+#### $`.ajax` Method:
+```js
+qz.security.setSignatureAlgorithm("SHA512"); // Since 2.1
+qz.security.setSignaturePromise(function(toSign) {
+   return function(resolve, reject) {
+      $.post("assets/signing/sign-message.php", {request: toSign}).then(resolve, reject);
+   };
+});
+```
+
+#### .NET `PageMethods`
+.NET conveniently exposes a promise-friendly `PageMethods` object which is capable of calling a server-side .NET function by name directly from JavaScript.  This assumes a [server-side signing example](2.0-Signing-Messages#server-side-signing-method) has already been setup in C#, VB.NET, etc.
+
+```js
+qz.security.setSignatureAlgorithm("SHA512"); // Since 2.1
+qz.security.setSignaturePromise(function (toSign) {
+   return function (resolve, reject) {
+      PageMethods.SignMessage(toSign, resolve, reject); 
+   };
+});
+```
+
 ### To override the Trusted Root certificate:
 * Launch QZ Tray using manually specified certificate (since 1.9.7)
 
@@ -136,7 +161,6 @@ A pure client side/offline solution is supported. This method is not preferred a
    ```
 
 * Or since 2.1, just provide a file called `override.crt` (e.g. `C:\Program Files\QZ Tray\override.crt`)
-
 
 #### Key Requirements
 
