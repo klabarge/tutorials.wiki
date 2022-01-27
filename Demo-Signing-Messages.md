@@ -1,9 +1,10 @@
-1. Generate your signing keys
-1. Setup the Sample Environment(#setup-the-sample-environment)
-1. Modify sign-message.php
-1. Modify setCertificatePromise
-1. Modify setSignaturePromise
-
+1. [Generate your signing keys](#generate-signing-keys)
+1. [Setup the Sample Environment](#setup-the-sample-environment)
+1. [Option 1 - Server Side Signing](#server-side-signing)
+   * Modify sign-message.php
+   * Modify setCertificatePromise
+   * Modify setSignaturePromise
+1. [Option 2 - Client Side Signing](#client-side-signing)
 
 ## Generate Signing Keys
 In order to remove the dialogue warnings, a certificate and private trusted by the root certificate in QZ Tray must be generated. "Premium Support" and "Company Branded" customers may generate a `digital-certificate.txt` and a `private-key` in `pem` and `pfx` formats [through our portal](https://qz.io/wiki/generate-certificate)
@@ -20,6 +21,8 @@ For demonstration purposes, QZ Tray ships with `sample.html` for a complete demo
 
 1. Copy the keys you generated from the previous step to the demo folder on your webserver.
 <img width="517" alt="image" src="https://user-images.githubusercontent.com/12505463/151089951-5bed0603-39b8-4f1d-bb3c-855ce68236ad.png">
+
+## 
 
 ## Edit the Server-Side Function
 
