@@ -18,7 +18,7 @@ If you'd rather watch a video explaining this, we have that too!
 ## Generate Signing Keys
 In order to remove the dialogue warnings, a certificate and private trusted by the root certificate in QZ Tray must be generated. "Premium Support" and "Company Branded" customers may generate a `digital-certificate.txt` and a `private-key` in `pem` and `pfx` formats [through our portal](https://qz.io/wiki/generate-certificate)
 
-* [Reference this guide to generate your signing keys](https://qz.io/wiki/generate-certificate)
+* [Reference this guide to generate your signing keys](generate-certificate)
 
 ## Setup the Sample Environment
 For demonstration purposes, QZ Tray ships with `sample.html` for a complete demo of the product and features. We will be using this as a baseline for this tutorial.
@@ -35,7 +35,7 @@ For demonstration purposes, QZ Tray ships with `sample.html` for a complete demo
 This is the preferred configuration and is what the vast majority of clients will use. If a pure client side setup is mandatory, go to [Option 2 - Client Side Signing](#option-2-client-side-signing)
 
 ### PHP
-### Edit the Server-Side Function
+### Edit sign-message.php
 In the folder `demo\assets\signing` you will find examples for various languages. For this demo, we will be using PHP (sign-message.php)
 
 1. Edit the `assets\signing\sign-message.php` script
@@ -78,7 +78,7 @@ In the folder `demo\assets\signing` you will find examples for various languages
 As mentioned previously, this method is less preferred than server side signing. This method exposes the private key and signature to the client. Additionally, this method requires more work to maintain at renewal time.
 
 ### JavaScript
-#### Certificate Function
+#### Edit the Certificate Function
 1. Edit the `sample.html` page in the root of the demo folder and find the `setCertificatePromise()` function.
 2. Paste the contents of your `digital-certificate.txt` directly in in the `reslove();`.
    * **Note:** You will need to edit the contents of the certificate to be in JavaScript format. The easiest way to convert this is to use a text editor with regex capabilities (Notepad ++, VSCode). **Find:** `\n`, **Replace:** `\\n" +\n"`
@@ -151,10 +151,10 @@ qz.security.setCertificatePromise(function(resolve, reject) {
     });
 ```
 
-#### Signing Function
+#### Edit the Signing Function
 1. Go to `assets\signing\sign-message.js` and edit it.
 1. Set the value of `privateKey` to the contents of `private-key.pem`. Just like with the certificate, you will want to use regex to properly format the string.
-1. Go back to `sample.html` and include the these before the `<body>` of the page.
+1. Go back to `sample.html` and include these before the `<body>` of the page.
 
    ```diff
    <!-- Required scripts -->
@@ -165,6 +165,6 @@ qz.security.setCertificatePromise(function(resolve, reject) {
    + <script src="assets/signing/sign-message.js"></script>
    ```
 
-1. Find the `setSignaturePromise` function and remove it entirely from the `sample.html` page. We are using the function in our `sign-message.js` script
+1. Find the `setSignaturePromise` function and remove it entirely from the `sample.html` page. We are using the function in our `sign-message.js` script.
 
 That's it!
