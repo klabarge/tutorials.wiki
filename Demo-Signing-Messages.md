@@ -150,3 +150,19 @@ qz.security.setCertificatePromise(function(resolve, reject) {
 
 #### setSignaturePromise
 
+1. Go to `assets\signing\sign-message.js` and edit it.
+1. Set the value of `privateKey` to the contents of `private-key.pem`. Just like with the certificate, you will want to use regex to properly format the string.
+1. Go back to `sample.html` and include the these before the `<body>` of the page
+
+   ```diff
+   <!-- Required scripts -->
+   <script type="text/javascript" src="js/qz-tray.js"></script>
+   
+   + <!-- jsrsasign library required for JavaScript signing. In production, download and reference a local copy!!-->
+   + <script src="https://cdn.rawgit.com/kjur/jsrsasign/c057d3447b194fa0a3fdcea110579454898e093d/jsrsasign-all-min.js"></script>
+   + <script src="assets/signing/sign-message.js"></script>
+   ```
+
+1. Find the `setSignaturePromise` function and remove it entirely from the sample.html page. We are using the function in our `sign-message.js` script
+
+That's it!
