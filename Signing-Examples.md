@@ -1,13 +1,13 @@
 1. [Generate your signing keys](#generate-signing-keys)
 1. [Setup the Sample Environment](#setup-the-sample-environment)
-1. [Option 1 - Server Side Signing](#option-1-server-side-signing)
-   * Modify sign-message.php
-   * Modify setCertificatePromise
-   * Modify setSignaturePromise
-1. [Option 2 - Client Side Signing](#option-2-client-side-signing)
-   * JavaScript Signing Function
-   * Prepare digital-certificate.txt for JavaScript format
-   * 
+1. [Option 1 - Server Side Signing](#php)
+   * [Edit sign-message.php](#edit-the-server-side-function)
+   * [Edit setCertificatePromise](#setCertificatePromise)
+   * [Edit setSignaturePromise](#setSignaturePromise)
+1. [Option 2 - Client Side Signing](#javascript)
+   * [Edit setCertificatePromise](#)
+   * [Edit sign-message.js](#signing-function)
+   * [Include Libraries](#)
 
 ## Generate Signing Keys
 In order to remove the dialogue warnings, a certificate and private trusted by the root certificate in QZ Tray must be generated. "Premium Support" and "Company Branded" customers may generate a `digital-certificate.txt` and a `private-key` in `pem` and `pfx` formats [through our portal](https://qz.io/wiki/generate-certificate)
@@ -28,24 +28,24 @@ For demonstration purposes, QZ Tray ships with `sample.html` for a complete demo
 ## Option 1 - Server Side Signing
 This is the preferred configuration and is what the vast majority of clients will use. If a pure client side setup is mandatory, go to [Option 2 - Client Side Signing](#option-2-client-side-signing)
 
+### PHP
 ### Edit the Server-Side Function
 In the folder `demo\assets\signing` you will find examples for various languages. For this demo, we will be using PHP (sign-message.php)
 
 1. Edit the `sign-message.php` script
-1. Edit the line `$KEY = 'private-key.pem';` to the path of the private-key.pem we moved to the server in the previous step
+1. Edit the line `$KEY = 'private-key.pem';` to the path of the `private-key.pem` we moved to the server in the previous step
    ```diff
    - $KEY = 'private-key.pem';
    + $KEY = 'demo\private-key.pem';
    ```
 
 ### Edit the JavaScript Functions
-
 #### setCertificatePromise
 1. Edit the `sample.html` page in the root of the demo folder and find the `setCertificatePromise()` function
 
 1. This function has the contents of a `digital-certificate.txt` pasted in for demo purposes. We are going to use `fetch` (AJAX) instead. 
-   * Delete everything inside of this function until it looks like the below
-   * Make sure the path to your `digital-certficate.txt` is correct! You should be able to navigate to the URL through the browser and see the contents of this file
+   * Delete everything inside of this function until it looks like the below.
+   * Make sure the path to your `digital-certficate.txt` is correct! You should be able to navigate to the URL through the browser and see the contents of this file.
 
    ```js
     qz.security.setCertificatePromise(function(resolve, reject) {
@@ -56,7 +56,7 @@ In the folder `demo\assets\signing` you will find examples for various languages
 
 #### setSignaturePromise
 1. Edit the `sample.html` page in the root of the demo folder and find the `setSignaturePromise()` function.
-1. The demo is set to `resolve();` without receiving a signature (therefore there are warning dialogues). We need to point this function to the PHP controller we created earlier
+1. The demo is set to `resolve();` without receiving a signature (therefore there are warning dialogues). We need to point this function to the PHP controller we created earlier.
    * Edit this function until it looks like the below
    * Make sure the URL in the `fetch()` is correct!
 
@@ -69,12 +69,10 @@ In the folder `demo\assets\signing` you will find examples for various languages
     });
 ```
 ## Option 2 - Client Side Signing
-
 As mentioned previously, this method is less preferred than server side signing. This method exposes the private key and signature to the client. Additionally, this method requires more work to maintain at renewal time.
 
-### JavaScript Signing Function
-
-#### setCertificatePromise
+### JavaScript
+#### Certificate Function
 1. Edit the `sample.html` page in the root of the demo folder and find the `setCertificatePromise()` function.
 2. Paste the contents of your `digital-certificate.txt` directly in in the `reslove();`.
    * **Note:** You will need to edit the contents of the certificate to be in JavaScript format. The easiest way to convert this is to use a text editor with regex capabilities (Notepad ++, VSCode). **Find:** `\n`, **Replace:** `\\n" +\n"`
@@ -147,10 +145,10 @@ qz.security.setCertificatePromise(function(resolve, reject) {
     });
 ```
 
-#### setSignaturePromise
+#### Signing Function
 1. Go to `assets\signing\sign-message.js` and edit it.
 1. Set the value of `privateKey` to the contents of `private-key.pem`. Just like with the certificate, you will want to use regex to properly format the string.
-1. Go back to `sample.html` and include the these before the `<body>` of the page
+1. Go back to `sample.html` and include the these before the `<body>` of the page.
 
    ```diff
    <!-- Required scripts -->
@@ -161,6 +159,6 @@ qz.security.setCertificatePromise(function(resolve, reject) {
    + <script src="assets/signing/sign-message.js"></script>
    ```
 
-1. Find the `setSignaturePromise` function and remove it entirely from the sample.html page. We are using the function in our `sign-message.js` script
+1. Find the `setSignaturePromise` function and remove it entirely from the `sample.html` page. We are using the function in our `sign-message.js` script
 
 That's it!
