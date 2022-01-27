@@ -39,7 +39,7 @@ This is the preferred configuration and is what the vast majority of clients wil
 In the folder `demo\assets\signing` you will find examples for various languages. For this demo, we will be using PHP (sign-message.php)
 
 1. Edit the `assets\signing\sign-message.php` script
-1. Edit the line `$KEY = 'private-key.pem';` to the path of the `private-key.pem` we moved to the server in the previous step
+1. Edit the line `$KEY = 'private-key.pem';` to the path of the `private-key.pem` we moved to the webserver in the previous step
    ```diff
    - $KEY = 'private-key.pem';
    + $KEY = 'demo\private-key.pem';
