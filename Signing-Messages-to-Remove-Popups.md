@@ -1,22 +1,21 @@
 1. [Generate Signing Keys](#generate-signing-keys)
    * Login to our portal to generate signing keys
-   * Copy the keys to your server
+   * Copy the keys to your webserver
 1. [Create your back-end function](#create-your-back-end-function)
    * Create your back-end function (e.g. `sign-message.php`)
-1. Create your client-side functions
+1. [Create your client-side functions](#create-your-client-side-functions)
    * [Create `qz.security.setCertificatePromise`](#setCertificatePromise)
    * [Create `qz.security.setSignaturePromise`](#setSignaturePromise)
 1. Troubleshooting
 1. Advanced Configurations
    * [Client Side Signing with JavaScript](#client-side-signing-with-JavaScript)
 
-
 ## Generate Signing Keys
 In order to remove the dialogue warnings, a certificate and private trusted by the root certificate in QZ Tray must be generated. "Premium Support" and "Company Branded" customers may generate a `digital-certificate.txt` and a `private-key` in `pem` and `pfx` formats [through our portal following these steps](https://qz.io/wiki/generate-certificate)
 
-Once you've downloaded these, copy them to your server
+Once you've downloaded these, copy them to your webserver.
 
-1. Move your `private-key.pem` to your back-end server. 
+1. Move your `private-key.pem` to your webserver. 
    * **Note:** If in a .NET environment, you will need to use the `pfx` format instead.
 1. Move `digital-certificate.txt` to your server. Make this publicly available so it can be accessed through AJAX.
    * **Note:** This will need to be replaced every 1-5 years, depending how long you purchased support for
@@ -24,8 +23,7 @@ Once you've downloaded these, copy them to your server
 ## Server-Side Signing
 Utilizing a back end function / controller is the preferred method for implementing signing. If a 100% client-side solution is mandatory, please skip this step and go to [Client side - JavaScript Signing](#javascript-signing).
 
-### Create your back-end function
-
+### Create your back end function
 Any language capable of reading an RSA private key and generating an SHA512 (or for 2.0 users, SHA1) base64 encoded signature hash will work.
 We have examples in many other languages including: [Ruby, Python, JavaScript, C#, J#, Java, ASP and VB](#https://github.com/qzind/tray/tree/2.0/assets/signing)
 
@@ -38,7 +36,7 @@ In the next steps we will call this function using AJAX.
 <?php
 $KEY = 'path/to/private-key.pem';
 
-$req = $_POST['request']; //POST method
+$req = $_GET['request']; //GET method
 $privateKey = openssl_get_privatekey(file_get_contents($KEY));
 
 $signature = null;
@@ -55,11 +53,11 @@ exit(1);
 ?>
 ```
 
-### Your client side functions
+### Create your client side functions
 Both of these functions are required in order to remove all of the dialogue warnings. QZ Tray will automatically call these as needed.
 
-* `qz.security.setCertificatePromise` - This function is called automatically when the initial websocket connection between the browser and QZ Tray is attempted.
-* `qz.security.setSignaturePromise` - This function is called automatically on each print/function call. It is responsible for getting a base64 signature from the back-end function created in the previous step.
+* **`qz.security.setCertificatePromise`** - This function is called automatically when the initial websocket connection between the browser and QZ Tray is attempted.
+* **`qz.security.setSignaturePromise`** - This function is called automatically on each print/function call. It is responsible for getting a base64 signature from the back-end function created in the previous step.
 
 #### setCertificatePromise
 
@@ -82,7 +80,7 @@ Both of these functions are required in order to remove all of the dialogue warn
    qz.security.setSignatureAlgorithm("SHA512"); // Since 2.1
    qz.security.setSignaturePromise(function(toSign) {
       return function(resolve, reject) {
-         fetch("/secure/url/for/sign-message?request=" + toSign, {method: 'POST', cache: 'no-store', headers: {'Content-Type': 'text/plain'}})
+         fetch("/secure/url/for/sign-message?request=" + toSign, {cache: 'no-store', headers: {'Content-Type': 'text/plain'}})
             .then(function(data) { data.ok ? resolve(data.text()) : reject(data.text()); });
       };
    });
@@ -95,6 +93,10 @@ Both of these functions are required in order to remove all of the dialogue warn
 ### Advanced Configurations
 
 #### Client Side Signing with JavaScript
+
+A pure client side/offline solution is supported. This method is not preferred as it exposes your private key and signature. Please refer to the below guide for a walk-through tutorial on this setup.
+
+* [Client side signing with JavaScript](#)
 
 #### To override the Trusted Root certificate:
 * Launch QZ Tray using manually specified certificate (since 1.9.7)
