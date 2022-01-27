@@ -48,9 +48,8 @@ In the folder `demo\assets\signing` you will find examples for various languages
 ### Edit the JavaScript Functions
 #### setCertificatePromise
 1. Edit the `sample.html` page in the root of the demo folder and find the `setCertificatePromise()` function
-
-1. This function has the contents of a `digital-certificate.txt` pasted in for demo purposes. We are going to use `fetch` (AJAX) instead. 
-   * Delete everything inside of this function until it looks like the below.
+   * This function has the contents of a `digital-certificate.txt` pasted in for demo purposes. We are going to use `fetch` (AJAX) instead. 
+1. Delete everything inside of this function until it looks like the below.
    * Make sure the path to your `digital-certficate.txt` is correct! You should be able to navigate to the URL through the browser and see the contents of this file.
 
    ```js
@@ -62,8 +61,8 @@ In the folder `demo\assets\signing` you will find examples for various languages
 
 #### setSignaturePromise
 1. Edit the `sample.html` page in the root of the demo folder and find the `setSignaturePromise()` function.
-1. The demo is set to `resolve();` without receiving a signature (therefore there are warning dialogues). We need to point this function to the PHP controller we created earlier.
-   * Edit this function until it looks like the below
+   * The demo is set to `resolve();` without receiving a signature (therefore there are warning dialogues). We need to point this function to the PHP controller we created earlier.
+1. Edit this function until it looks like the below.
    * Make sure the URL in the `fetch()` is correct!
 
 ```js
