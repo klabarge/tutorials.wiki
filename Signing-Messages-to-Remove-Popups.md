@@ -23,7 +23,6 @@ We have several tutorials/videos that walk you through using the `demo` and `sam
 1. [Create your client-side functions](#create-your-client-side-functions)
    * [Create `qz.security.setCertificatePromise`](#setCertificatePromise)
    * [Create `qz.security.setSignaturePromise`](#setSignaturePromise)
-1. [Troubleshooting](#troubleshooting)
 1. [Advanced Configurations](#advanced-configurations)
    * [Client Side Signing with JavaScript](signing-examples#javascript)
    * [Alternatives to `fetch();`](#alternatives-to-fetch)
@@ -106,11 +105,6 @@ This function is called automatically on each print/function call. It is respons
    ```
 
 That's it! If everything is working, all dialogue windows should be trusted. You should be able to "Allow" and "Remember this decision".
-
-## Troubleshooting
-
-1. Your certificate and private-key do not match
-1. Your server side controller is not returning a signature
 
 ## Advanced Configurations
 
